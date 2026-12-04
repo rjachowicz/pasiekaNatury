@@ -464,7 +464,7 @@ const productEntries: ProductEntry[] = [
           },
           {
             label: "Rozpuszczalnik",
-            value: "Do potwierdzenia u producenta",
+            value: "Alkohol",
           },
         ],
       },
