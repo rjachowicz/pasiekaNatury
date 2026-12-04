@@ -13,13 +13,8 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const {
-  introduction,
-  traditionalUse,
-  composition,
-  usage,
-  giftBasket,
-} = product.content;
+const { introduction, traditionalUse, composition, usage, giftBasket } =
+  product.content;
 const isClassicHoney = product.category === "honey";
 const applicationParagraphs = usage ? [usage] : undefined;
 ---
@@ -99,12 +94,6 @@ const applicationParagraphs = usage ? [usage] : undefined;
     display: grid;
     gap: var(--space-2);
     margin-top: var(--space-4);
-  }
-  .product-detail__warnings {
-    padding: var(--space-2);
-    border: var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--color-muted);
   }
   .product-detail__notices > :global(aside) {
     box-shadow: none;

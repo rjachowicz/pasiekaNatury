@@ -97,7 +97,7 @@ const productEntries: ProductEntry[] = [
         {
           heading: "Działanie przeciwbakteryjne i przeciwzapalne",
           description:
-            "w materiałach apiterapeutycznych właściwości te wiązane są między innymi z obecnością inhibin, lizozymu, flawonoidów i gwajakolu.",
+            "w apiterapii działanie to łączy się m.in. z obecnością inhibin, lizozymu, flawonoidów i gwajakolu.",
         },
         {
           heading: "Górne drogi oddechowe",
@@ -304,12 +304,12 @@ const productEntries: ProductEntry[] = [
         {
           heading: "Układ krążenia",
           description:
-            "w apiterapii polecany w kontekście wspierania układu krążenia i ochrony naczyń krwionośnych.",
+            "w apiterapii polecany jako dodatek do diety z myślą o układzie krążenia i ochronie naczyń krwionośnych.",
         },
         {
           heading: "Rutyna i antyoksydanty",
           description:
-            "składniki wymieniane w przekazanym materiale jako związane z właściwościami tej odmiany.",
+            "z tymi składnikami wiąże się właściwości przeciwutleniające miodu gryczanego.",
         },
         {
           heading: "Osłabienie organizmu",
@@ -455,7 +455,7 @@ const productEntries: ProductEntry[] = [
         },
         {
           heading: "Łagodny smak",
-          description: "często wybierany przez rodziny ze starszymi dziećmi.",
+          description: "delikatna słodycz i subtelny kwiatowy aromat.",
         },
         {
           heading: "Wyjątkowa delikatność",
@@ -654,7 +654,7 @@ const productEntries: ProductEntry[] = [
         {
           heading: "Układ pokarmowy",
           description:
-            "wymieniana w literaturze apiterapeutycznej w kontekście funkcjonowania przewodu pokarmowego.",
+            "w literaturze apiterapeutycznej pojawia się w opisach żywienia wspierającego pracę przewodu pokarmowego.",
         },
         {
           heading: "Uzupełnienie składników odżywczych",
@@ -721,7 +721,7 @@ const productEntries: ProductEntry[] = [
         {
           heading: "Odporność i rekonwalescencja",
           description:
-            "produkty te wymieniane są w poradnictwie apiterapeutycznym w kontekście powrotu do sił.",
+            "w poradnictwie apiterapeutycznym miód i pierzga są wymieniane jako składniki diety w okresie powrotu do sił.",
         },
         {
           heading: "Naturalna energia",
@@ -794,7 +794,7 @@ const productEntries: ProductEntry[] = [
         {
           heading: "Układ pokarmowy i wątroba",
           description:
-            "wymieniany w literaturze apiterapeutycznej w kontekście żywienia przy dolegliwościach tych narządów.",
+            "w literaturze apiterapeutycznej opisywany jako składnik diety przy dolegliwościach układu pokarmowego i wątroby.",
         },
         {
           heading: "Właściwości antyoksydacyjne",
@@ -904,7 +904,7 @@ const productEntries: ProductEntry[] = [
         {
           heading: "Układ moczowy",
           description:
-            "w poradnictwie zielarskim i apiterapeutycznym wymieniany w kontekście dolegliwości dróg moczowych.",
+            "w poradnictwie zielarskim i apiterapeutycznym opisywany przy dolegliwościach dróg moczowych.",
         },
         {
           heading: "Osłabienie organizmu",
