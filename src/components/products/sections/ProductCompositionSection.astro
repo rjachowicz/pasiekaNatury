@@ -4,10 +4,9 @@ import ProductDescriptionSection from "./ProductDescriptionSection.astro";
 
 interface Props {
   composition: NonNullable<ProductContent["composition"]>;
-  isClassicHoney: boolean;
 }
 
-const { composition, isClassicHoney } = Astro.props;
+const { composition } = Astro.props;
 const {
   rows,
   title = "Witaminy, minerały i składniki naturalne",

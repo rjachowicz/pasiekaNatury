@@ -108,9 +108,26 @@ const hasLogo = isProductLogo(product);
     width: min(100%, 176px);
   }
   .product-presentation__offer {
-    display: grid;
-    justify-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-1);
+  }
+  .product-presentation__offer :global(.product-packaging) {
+    width: auto;
+    max-width: 100%;
+    align-items: center;
+    column-gap: var(--space-1);
+  }
+  .product-presentation__offer
+    :global(.product-packaging:has(.product-packaging__price--on-request)) {
+    flex: 1 1 11rem;
+  }
+  .product-presentation__offer :global(.button) {
+    flex-shrink: 0;
     gap: var(--space-2);
+    padding-inline: var(--space-2);
+    margin-inline-start: auto;
   }
   .product-presentation__offer :global(.product-packaging__quantity) {
     font-size: 0.9375rem;
@@ -122,9 +139,6 @@ const hasLogo = isProductLogo(product);
   @media (width < 1024px) {
     .product-presentation {
       row-gap: var(--space-3);
-    }
-    .product-presentation__offer :global(.button) {
-      width: 100%;
     }
   }
   @media (width >= 1024px) {

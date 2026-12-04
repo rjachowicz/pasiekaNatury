@@ -2,10 +2,15 @@
 import ProductDescriptionSection from "./ProductDescriptionSection.astro";
 
 interface Props {
-  items: string[];
+  items?: string[];
+  paragraphs?: string[];
 }
 
-const { items } = Astro.props;
+const { items, paragraphs } = Astro.props;
 ---
 
-<ProductDescriptionSection title="Zastosowanie" items={items} />
+<ProductDescriptionSection
+  title="Zastosowanie"
+  items={items}
+  paragraphs={paragraphs}
+/>

@@ -18,15 +18,13 @@ const {
   traditionalUse,
   allergyWarning,
   composition,
-  culinaryUse,
   usage,
   giftBasket,
 } = product.content;
 const isClassicHoney = product.category === "honey";
-const needsHoneyWarning =
-  isClassicHoney ||
-  product.category === "flavored-honey" ||
-  product.content.containsHoney;
+const applicationItems = import.meta.env.DEV ? traditionalUse : undefined;
+const applicationParagraphs =
+  usage && !applicationItems?.includes(usage) ? [usage] : undefined;
 ---
 
 <section class="product-detail section--sm" aria-labelledby="product-title">
@@ -45,17 +43,14 @@ const needsHoneyWarning =
         }
         paragraphs={introduction}
       />
-      {import.meta.env.DEV && traditionalUse && traditionalUse.length > 0 && (
-        <ProductTraditionalUseSection items={traditionalUse} />
-      )}
-      {composition && composition.rows.length > 0 && (
-        <ProductCompositionSection
-          composition={composition}
-          isClassicHoney={isClassicHoney}
+      {((applicationItems?.length ?? 0) > 0 || applicationParagraphs) && (
+        <ProductTraditionalUseSection
+          items={applicationItems}
+          paragraphs={applicationParagraphs}
         />
       )}
-      {usage && (
-        <ProductDescriptionSection title="Zastosowanie" paragraphs={[usage]} />
+      {composition && composition.rows.length > 0 && (
+        <ProductCompositionSection composition={composition} />
       )}
       {giftBasket && (
         <>
@@ -80,6 +75,14 @@ const needsHoneyWarning =
         { "product-detail__notices--honey": isClassicHoney },
       ]}
     >
+      {allergyWarning && (
+        <aside
+          class="product-detail__warnings"
+          aria-label="Ostrzeżenie o reakcji alergicznej"
+        >
+          <p>{allergyWarning}</p>
+        </aside>
+      )}
       {isClassicHoney && <HoneyCrystallizationNotice />}
       <ProductAvailabilityNotice />
     </div>
@@ -109,8 +112,6 @@ const needsHoneyWarning =
     margin-top: var(--space-4);
   }
   .product-detail__warnings {
-    display: grid;
-    gap: var(--space-1);
     padding: var(--space-2);
     border: var(--border);
     border-radius: var(--radius-sm);
@@ -122,9 +123,6 @@ const needsHoneyWarning =
   @media (width >= 1024px) {
     .product-detail__notices--honey {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .product-detail__warnings {
-      grid-column: 1 / -1;
     }
   }
   @media (width < 1024px) {

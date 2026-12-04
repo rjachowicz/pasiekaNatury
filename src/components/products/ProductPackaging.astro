@@ -8,23 +8,23 @@ interface Props {
 }
 
 const { product, compact = false } = Astro.props;
-const packaging = product.packaging;
+const { priceGrosze, netQuantity, unit } = product.packaging ?? {};
 const priceOnRequest = product.priceOnRequest === true;
-const quantityLabel =
-  packaging?.unit === "ml" ? "Objętość netto" : "Masa netto";
+const hasQuantity = netQuantity !== undefined && unit !== undefined;
+const quantityLabel = unit === "ml" ? "Objętość netto" : "Masa netto";
 ---
 
-{(packaging || priceOnRequest) && (
+{(priceGrosze !== undefined || priceOnRequest || hasQuantity) && (
   <dl
     class:list={[
       "product-packaging",
       { "product-packaging--compact": compact },
     ]}
   >
-    {packaging && (
+    {priceGrosze !== undefined && (
       <div class="product-packaging__price">
         <dt class="product-packaging__label">Cena za opakowanie</dt>
-        <dd>{formatPolishCurrency(packaging.priceGrosze)}</dd>
+        <dd>{formatPolishCurrency(priceGrosze)}</dd>
       </div>
     )}
     {priceOnRequest && (
@@ -33,11 +33,11 @@ const quantityLabel =
         <dd>Cena ustalana indywidualnie</dd>
       </div>
     )}
-    {packaging && (
+    {hasQuantity && (
       <div class="product-packaging__quantity">
         <dt class="product-packaging__label">{quantityLabel}</dt>
         <dd>
-          {packaging.netQuantity}&nbsp;{packaging.unit}&nbsp;netto
+          {netQuantity}&nbsp;{unit}&nbsp;netto
         </dd>
       </div>
     )}

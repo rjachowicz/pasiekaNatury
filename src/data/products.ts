@@ -4,9 +4,9 @@ import type { ProductCategory } from "./productCategories";
 export type { ProductCategory } from "./productCategories";
 
 export interface ProductPackaging {
-  netQuantity: number;
-  unit: "g" | "ml";
-  priceGrosze: number;
+  netQuantity?: number;
+  unit?: "g" | "ml";
+  priceGrosze?: number;
 }
 
 export interface ProductCompositionRow {
@@ -18,13 +18,11 @@ export interface ProductContent {
   introduction: string[];
   traditionalUse?: string[];
   allergyWarning?: string;
-  containsHoney?: boolean;
   composition?: {
     rows: ProductCompositionRow[];
     title?: string;
     headings?: [string, string];
   };
-  culinaryUse?: string[];
   usage?: string;
   giftBasket?: {
     personalization: string[];
@@ -70,10 +68,6 @@ export const isProductLogo = (product: Pick<Product, "image">) =>
 
 type ProductEntry = Omit<Product, "description">;
 
-const propolisAllergyWarning = "Propolis może wywoływać reakcje alergiczne.";
-const beeProductAllergyWarning =
-  "Produkty pszczele mogą wywoływać reakcje alergiczne.";
-
 const productEntries: ProductEntry[] = [
   {
     id: "spadziowy",
@@ -87,8 +81,8 @@ const productEntries: ProductEntry[] = [
         "Pozyskiwany jest przede wszystkim w okresie letnim, a występowanie spadzi zależy od warunków pogodowych. Wyróżnia się ciemną barwą, głębokim leśnym aromatem, umiarkowaną słodyczą i delikatnie żywicznym posmakiem.",
       ],
       traditionalUse: [
-        "Polecany jako dodatek do ciepłych napojów w okresie przeziębienia, szczególnie gdy dokucza kaszel.",
-        "Miody spadziowe wyróżniają się charakterystycznym składem mineralnym oraz obecnością enzymów, aminokwasów i związków fenolowych.",
+        "W poradnikach apiterapeutycznych polecany jako dodatek do diety w okresie przeziębienia, kaszlu i dolegliwości górnych dróg oddechowych.",
+        "Ceniony ze względu na charakterystyczny skład mineralny oraz obecność naturalnych enzymów, aminokwasów i związków fenolowych.",
       ],
       composition: {
         rows: [
@@ -118,12 +112,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbaty i napary ziołowe.",
-        "Razowe pieczywo i owsianki.",
-        "Pierniki i domowe wypieki.",
-        "Sery dojrzewające, sosy i marynaty.",
-      ],
     },
     tags: ["leśny", "żywiczny", "spadź iglasta"],
     image: spadz,
@@ -143,7 +131,7 @@ const productEntries: ProductEntry[] = [
         "Charakteryzuje się przyjemnym, zazwyczaj łagodnym smakiem i kwiatowym aromatem. Jego barwa, konsystencja oraz intensywność smaku mogą różnić się między zbiorami, dzięki czemu każda pora sezonu nadaje mu nieco inny charakter.",
       ],
       traditionalUse: [
-        "Polecany jako dodatek do diety w okresie przeziębienia i kaszlu.",
+        "W poradnictwie apiterapeutycznym polecany jako dodatek do diety podczas przeziębienia i kaszlu.",
         "Zawarte w nim naturalne cukry dostarczają energii, również w okresach osłabienia organizmu.",
       ],
       composition: {
@@ -174,12 +162,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbata i domowe napoje.",
-        "Kanapki, owsianki i jogurty.",
-        "Naleśniki i gofry.",
-        "Desery oraz wypieki.",
-      ],
     },
     tags: ["sezonowy", "kwiatowy", "różnorodny"],
     image: wielokwiat,
@@ -200,8 +182,8 @@ const productEntries: ProductEntry[] = [
         "Wyróżnia się intensywnym, kwiatowo-ziołowym zapachem i słodkim smakiem z delikatnie ostrą lub gorzkawą nutą. Podczas naturalnej krystalizacji może jaśnieć i nabierać drobnoziarnistej konsystencji.",
       ],
       traditionalUse: [
-        "Polecany jako dodatek do ciepłych napojów podczas przeziębienia, szczególnie przy kaszlu i podrażnieniu gardła.",
-        "Doskonale sprawdza się również w wieczornych naparach, podczas odpoczynku i wyciszenia.",
+        "W poradnikach apiterapeutycznych szczególnie polecany w okresie przeziębienia, kaszlu i podrażnienia gardła.",
+        "Chętnie wybierany jako dodatek do wieczornych naparów podczas odpoczynku i wyciszenia.",
       ],
       composition: {
         rows: [
@@ -231,12 +213,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbata z cytryną.",
-        "Napary ziołowe.",
-        "Pieczywo, naleśniki i owsianki.",
-        "Desery i domowe wypieki.",
-      ],
     },
     tags: ["lipowy", "wyrazisty", "kwiatowy"],
     image: lipa,
@@ -256,8 +232,9 @@ const productEntries: ProductEntry[] = [
         "Wyróżnia się ciemnobursztynową lub brunatną barwą, intensywnym zapachem oraz charakterystycznym, lekko ostrym smakiem. Jest doskonałym wyborem dla miłośników zdecydowanych i wyrazistych odmian miodu.",
       ],
       traditionalUse: [
-        "Polecany jako urozmaicenie diety w okresach osłabienia i powrotu do sił. Naturalne cukry dostarczają energii.",
-        "W poradnikach apiterapeutycznych wymieniany również w kontekście diety przy dolegliwościach układu krążenia. Charakteryzuje się obecnością flawonoidów i kwasów fenolowych.",
+        "W literaturze apiterapeutycznej wymieniany w kontekście diety przy dolegliwościach układu krążenia.",
+        "Polecany jako urozmaicenie diety w okresach osłabienia i rekonwalescencji.",
+        "Ceniony ze względu na obecność naturalnych flawonoidów i kwasów fenolowych.",
       ],
       composition: {
         rows: [
@@ -287,12 +264,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Pierniki i wypieki korzenne.",
-        "Ciemne pieczywo.",
-        "Herbata.",
-        "Sosy, marynaty i dania wytrawne.",
-      ],
     },
     tags: ["gryczany", "intensywny", "ciemny"],
     image: gryka,
@@ -311,7 +282,7 @@ const productEntries: ProductEntry[] = [
         "Wyróżnia się przyjemnym, kwiatowo-ziołowym aromatem, delikatną kwaskowatością i stosunkowo szybką krystalizacją, podczas której uzyskuje jaśniejszą, często drobnoziarnistą konsystencję.",
       ],
       traditionalUse: [
-        "W poradnikach apiterapeutycznych polecany jako dodatek do diety przy dolegliwościach układu moczowego.",
+        "W poradnictwie apiterapeutycznym wymieniany jako dodatek do diety przy dolegliwościach układu moczowego.",
         "Wyróżnia się obecnością naturalnych związków roślinnych, w tym flawonoidów i kwasów fenolowych.",
       ],
       composition: {
@@ -342,12 +313,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbaty i napary.",
-        "Jogurty naturalne.",
-        "Owsianki i naleśniki.",
-        "Desery owocowe.",
-      ],
     },
     tags: ["nawłociowy", "sezonowy", "kwiatowy"],
     image: nawloc,
@@ -367,8 +332,8 @@ const productEntries: ProductEntry[] = [
         "Charakteryzuje się jasną, słomkową barwą, łagodnym smakiem i subtelnym kwiatowym aromatem. Dzięki charakterystycznym proporcjom fruktozy i glukozy krystalizuje wolniej niż wiele innych odmian miodu.",
       ],
       traditionalUse: [
-        "W poradnikach apiterapeutycznych polecany jako dodatek do diety przy dolegliwościach układu pokarmowego.",
-        "Dzięki delikatnemu smakowi i płynnej konsystencji sprawdza się również jako dodatek do napojów podczas przeziębienia i kaszlu.",
+        "W poradnikach apiterapeutycznych wymieniany w kontekście dolegliwości układu pokarmowego i trawienia.",
+        "Dzięki delikatnemu smakowi sprawdza się jako dodatek do napojów podczas przeziębienia i kaszlu.",
       ],
       composition: {
         rows: [
@@ -398,12 +363,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbata i lemoniada.",
-        "Naleśniki i gofry.",
-        "Owoce i desery.",
-        "Śniadania oraz domowe napoje.",
-      ],
     },
     tags: ["akacjowy", "łagodny", "jasny"],
     image: placeholderImage,
@@ -421,7 +380,10 @@ const productEntries: ProductEntry[] = [
         "Propolis, nazywany również kitem pszczelim, powstaje z żywic roślinnych zbieranych przez pszczoły i łączonych z woskiem. W ulu służy między innymi do uszczelniania szczelin i pokrywania wewnętrznych powierzchni.",
         "Surowy propolis występuje w postaci nieregularnych bryłek i okruchów. Wyróżnia się silnym, żywicznym zapachem i zmienną barwą. W niższych temperaturach staje się kruchy, natomiast w cieple mięknie.",
       ],
-      allergyWarning: propolisAllergyWarning,
+      traditionalUse: [
+        "W literaturze apiterapeutycznej opisywany jako surowiec wykorzystywany do przygotowywania preparatów propolisowych.",
+        "Zainteresowanie propolisem wynika między innymi z jego charakterystycznego składu oraz badanej aktywności przeciwbakteryjnej i przeciwzapalnej.",
+      ],
       composition: {
         title: "Składniki naturalne",
         rows: [
@@ -466,7 +428,10 @@ const productEntries: ProductEntry[] = [
         "Propolis w kroplach to płynna postać produktu otrzymywanego z kitu pszczelego, wytwarzanego przez pszczoły z żywic roślinnych i wosku.",
         "Szczegółowy skład, stężenie i przeznaczenie potwierdzamy bezpośrednio przed zakupem.",
       ],
-      allergyWarning: propolisAllergyWarning,
+      traditionalUse: [
+        "Preparaty propolisowe są opisywane w poradnikach apiterapeutycznych w kontekście dolegliwości jamy ustnej, gardła oraz górnych dróg oddechowych.",
+        "Propolis ceniony jest ze względu na obecność naturalnych związków fenolowych i flawonoidów.",
+      ],
       composition: {
         title: "Skład produktu",
         headings: ["Parametr", "Informacja"],
@@ -508,8 +473,10 @@ const productEntries: ProductEntry[] = [
         "Pierzga powstaje z pyłku kwiatowego zbieranego przez pszczoły, ubijanego w komórkach plastra i łączonego z miodem. Podczas dojrzewania zachodzą naturalne procesy fermentacji.",
         "Po wydobyciu z plastra pierzga zachowuje charakterystyczny kształt niewielkich koreczków. Jej smak, aromat i barwa zależą od roślin, z których pszczoły pozyskiwały pyłek.",
       ],
-      allergyWarning: beeProductAllergyWarning,
-      containsHoney: true,
+      traditionalUse: [
+        "W poradnikach apiterapeutycznych wymieniana jako uzupełnienie diety w okresach osłabienia, zwiększonego wysiłku i rekonwalescencji.",
+        "Ceniona ze względu na zróżnicowany skład obejmujący białka, aminokwasy, witaminy, minerały oraz kwasy organiczne.",
+      ],
       composition: {
         rows: [
           {
@@ -538,16 +505,11 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Jogurty naturalne.",
-        "Owsianki i musli.",
-        "Koktajle.",
-        "Połączenie z miodem.",
-      ],
     },
     tags: ["produkt pszczeli", "pierzga", "koreczki"],
     image: pierzga_koreczki,
     imageAlt: "Słoiki pierzgi pszczelej i wysypane koreczki",
+    packaging: { netQuantity: 150, unit: "g", priceGrosze: 4500 },
   },
   {
     id: "pierzga-w-miodzie",
@@ -560,8 +522,10 @@ const productEntries: ProductEntry[] = [
         "Pierzga w miodzie łączy dwa naturalne produkty pszczele. Miód stanowi słodką bazę, natomiast pierzga powstaje z pyłku dojrzewającego w komórkach plastra.",
         "Połączenie tych składników tworzy charakterystyczną kompozycję o słodko-kwaskowatym smaku, delikatnie żywicznej nucie oraz bardziej ziarnistej konsystencji.",
       ],
-      allergyWarning: beeProductAllergyWarning,
-      containsHoney: true,
+      traditionalUse: [
+        "Połączenie miodu i pierzgi nawiązuje do zastosowań produktów pszczelich opisywanych w poradnictwie apiterapeutycznym, szczególnie w kontekście urozmaicania diety podczas osłabienia organizmu.",
+        "Łączy naturalne cukry miodowe ze składnikami odżywczymi pierzgi.",
+      ],
       composition: {
         headings: ["Grupa", "Charakterystyka"],
         rows: [
@@ -591,12 +555,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Jogurty i owsianki.",
-        "Pieczywo i twaróg.",
-        "Koktajle.",
-        "Desery i śniadania.",
-      ],
     },
     tags: ["produkt pszczeli", "pierzga", "miód"],
     image: pierzga_miod,
@@ -614,6 +572,10 @@ const productEntries: ProductEntry[] = [
       introduction: [
         "Pyłek pszczeli powstaje z ziaren pyłku kwiatowego zbieranych przez pszczoły. Owady zwilżają je, formują niewielkie grudki i transportują do ula na tylnych odnóżach.",
         "Charakterystyczne granulki mogą przybierać różne odcienie żółci, pomarańczu i brązu. Ich barwa, zapach oraz smak zależą od roślin odwiedzanych przez pszczoły w okresie zbioru.",
+      ],
+      traditionalUse: [
+        "W literaturze apiterapeutycznej wymieniany jako składnik diety w okresach osłabienia, zwiększonego wysiłku fizycznego i rekonwalescencji.",
+        "Ceniony ze względu na naturalnie występujące białka, aminokwasy, witaminy, minerały i kwasy tłuszczowe.",
       ],
       allergyWarning:
         "Pyłek pszczeli może wywoływać reakcje alergiczne, również ciężkie, szczególnie u osób uczulonych na pyłki roślin.",
@@ -645,12 +607,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Jogurty naturalne.",
-        "Owsianki i musli.",
-        "Koktajle owocowe.",
-        "Połączenie z miodem.",
-      ],
     },
     tags: ["produkt pszczeli", "pyłek", "granulki"],
     image: pylek,
@@ -669,6 +625,10 @@ const productEntries: ProductEntry[] = [
         "Ziołomiód malinowy to produkt pszczeli o charakterystycznym, słodko-owocowym profilu. Jego malinowa nuta pochodzi ze składnika roślinnego obecnego w pożytku przetwarzanym przez pszczoły.",
         "Szczegółowy skład potwierdzamy bezpośrednio u producenta.",
       ],
+      traditionalUse: [
+        "Ziołomiody są opisywane w literaturze apiterapeutycznej jako produkty łączące charakterystyczne cechy produktów pszczelich ze składnikami pochodzenia roślinnego.",
+        "Malinowy charakter produktu sprawia, że jest atrakcyjnym dodatkiem do ciepłych napojów w okresie jesienno-zimowym.",
+      ],
       composition: {
         title: "Skład produktu",
         headings: ["Grupa", "Informacja"],
@@ -683,12 +643,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbaty i napary.",
-        "Pieczywo oraz naleśniki.",
-        "Jogurty i twarogi.",
-        "Desery owocowe.",
-      ],
     },
     tags: ["ziołomiód", "malinowy", "owocowy"],
     image: ziol_mailna,
@@ -707,6 +661,10 @@ const productEntries: ProductEntry[] = [
         "Ziołomiód pokrzywowy to produkt pszczeli powstający poprzez przetwarzanie przez pszczoły przygotowanego pożytku zawierającego składnik roślinny.",
         "Wyróżnia się słodkim smakiem z charakterystycznym, ziołowym posmakiem pokrzywy. To interesująca propozycja dla osób poszukujących mniej typowych smaków produktów pszczelich.",
       ],
+      traditionalUse: [
+        "W literaturze apiterapeutycznej ziołomiód pokrzywowy opisywany jest w kontekście diety przy dolegliwościach układu moczowego.",
+        "Ceniony ze względu na charakterystyczny roślinny profil wynikający z wykorzystania składnika pokrzywowego.",
+      ],
       composition: {
         title: "Skład produktu",
         headings: ["Grupa", "Informacja"],
@@ -721,12 +679,6 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbaty i napary ziołowe.",
-        "Pieczywo.",
-        "Twarogi i jogurty.",
-        "Domowe sosy sałatkowe.",
-      ],
     },
     tags: ["ziołomiód", "pokrzywowy", "ziołowy"],
     image: ziol_pokrzywa,
@@ -805,16 +757,11 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbata i napoje.",
-        "Naleśniki oraz pieczywo.",
-        "Jogurty i desery.",
-        "Owocowe śniadania.",
-      ],
     },
     tags: ["jabłko", "mięta", "kremowa konsystencja"],
     image: liofiliz_jablko,
     imageAlt: "Słoik miodu kremowanego z jabłkiem i miętą",
+    packaging: { netQuantity: 400, unit: "g", priceGrosze: 2500 },
   },
   {
     id: "kremowany-cytryna",
@@ -853,16 +800,11 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Herbata i lemoniada.",
-        "Naleśniki oraz gofry.",
-        "Jogurty i desery.",
-        "Domowe napoje.",
-      ],
     },
     tags: ["cytryna", "cytrusowy aromat", "kremowa konsystencja"],
     image: liofiliz_cytryna,
     imageAlt: "Słoik miodu kremowanego z cytryną",
+    packaging: { netQuantity: 400, unit: "g", priceGrosze: 2500 },
   },
   {
     id: "kremowany-malina",
@@ -901,16 +843,11 @@ const productEntries: ProductEntry[] = [
           },
         ],
       },
-      culinaryUse: [
-        "Naleśniki, gofry i pieczywo.",
-        "Owsianki oraz jogurty.",
-        "Desery owocowe.",
-        "Herbaty i napoje.",
-      ],
     },
     tags: ["malina", "owocowy aromat", "kremowa konsystencja"],
     image: liofiliz_malina,
     imageAlt: "Słoik miodu kremowanego z maliną",
+    packaging: { netQuantity: 400, unit: "g", priceGrosze: 2500 },
   },
 ];
 
