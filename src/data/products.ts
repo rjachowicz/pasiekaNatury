@@ -14,9 +14,14 @@ export interface ProductCompositionRow {
   value: string;
 }
 
+export interface ProductTraditionalUseItem {
+  heading: string;
+  description: string;
+}
+
 export interface ProductContent {
   introduction: string[];
-  traditionalUse?: string[];
+  traditionalUse?: ProductTraditionalUseItem[];
   allergyWarning?: string;
   composition?: {
     rows: ProductCompositionRow[];
@@ -81,8 +86,29 @@ const productEntries: ProductEntry[] = [
         "Pozyskiwany jest przede wszystkim w okresie letnim, a występowanie spadzi zależy od warunków pogodowych. Wyróżnia się ciemną barwą, głębokim leśnym aromatem, umiarkowaną słodyczą i delikatnie żywicznym posmakiem.",
       ],
       traditionalUse: [
-        "W poradnikach apiterapeutycznych polecany jako dodatek do diety w okresie przeziębienia, kaszlu i dolegliwości górnych dróg oddechowych.",
-        "Ceniony ze względu na charakterystyczny skład mineralny oraz obecność naturalnych enzymów, aminokwasów i związków fenolowych.",
+        {
+          heading: "Wsparcie odporności",
+          description: "dostarcza naturalnych antyoksydantów.",
+        },
+        {
+          heading: "Bogactwo minerałów i enzymów",
+          description:
+            "zawiera potas, magnez, wapń, żelazo, cynk, mangan, aminokwasy oraz naturalne enzymy.",
+        },
+        {
+          heading: "Działanie przeciwbakteryjne i przeciwzapalne",
+          description:
+            "w materiałach apiterapeutycznych właściwości te wiązane są między innymi z obecnością inhibin, lizozymu, flawonoidów i gwajakolu.",
+        },
+        {
+          heading: "Górne drogi oddechowe",
+          description:
+            "polecany w apiterapii jako uzupełnienie diety podczas przeziębienia i kaszlu.",
+        },
+        {
+          heading: "Właściwości antyoksydacyjne",
+          description: "związane z obecnością naturalnych przeciwutleniaczy.",
+        },
       ],
       composition: {
         rows: [
@@ -131,8 +157,30 @@ const productEntries: ProductEntry[] = [
         "Charakteryzuje się przyjemnym, zazwyczaj łagodnym smakiem i kwiatowym aromatem. Jego barwa, konsystencja oraz intensywność smaku mogą różnić się między zbiorami, dzięki czemu każda pora sezonu nadaje mu nieco inny charakter.",
       ],
       traditionalUse: [
-        "W poradnictwie apiterapeutycznym polecany jako dodatek do diety podczas przeziębienia i kaszlu.",
-        "Zawarte w nim naturalne cukry dostarczają energii, również w okresach osłabienia organizmu.",
+        {
+          heading: "Wsparcie odporności",
+          description:
+            "polecany w apiterapii jako dodatek do diety w okresie przeziębień.",
+        },
+        {
+          heading: "Gardło i kaszel",
+          description:
+            "stosowany w celu łagodzenia kaszlu i podrażnienia gardła.",
+        },
+        {
+          heading: "Naturalna energia",
+          description: "dostarcza naturalnych cukrów.",
+        },
+        {
+          heading: "Regeneracja organizmu",
+          description:
+            "polecany jako urozmaicenie diety podczas osłabienia i powrotu do sił.",
+        },
+        {
+          heading: "Bogactwo natury",
+          description:
+            "zawiera naturalne składniki pochodzące z różnych pożytków kwiatowych.",
+        },
       ],
       composition: {
         rows: [
@@ -182,8 +230,30 @@ const productEntries: ProductEntry[] = [
         "Wyróżnia się intensywnym, kwiatowo-ziołowym zapachem i słodkim smakiem z delikatnie ostrą lub gorzkawą nutą. Podczas naturalnej krystalizacji może jaśnieć i nabierać drobnoziarnistej konsystencji.",
       ],
       traditionalUse: [
-        "W poradnikach apiterapeutycznych szczególnie polecany w okresie przeziębienia, kaszlu i podrażnienia gardła.",
-        "Chętnie wybierany jako dodatek do wieczornych naparów podczas odpoczynku i wyciszenia.",
+        {
+          heading: "Wsparcie odporności",
+          description: "polecany w okresie przeziębień.",
+        },
+        {
+          heading: "Gardło i kaszel",
+          description:
+            "stosowany w celu łagodzenia kaszlu i podrażnienia gardła.",
+        },
+        {
+          heading: "Właściwości przeciwzapalne i antybakteryjne",
+          description:
+            "związane z obecnością naturalnych substancji biologicznie czynnych.",
+        },
+        {
+          heading: "Wyciszenie i sen",
+          description:
+            "w apiterapii polecany podczas odpoczynku, odprężenia i problemów z zasypianiem.",
+        },
+        {
+          heading: "Działanie napotne",
+          description:
+            "tradycyjnie stosowany podczas przeziębienia i gorączki.",
+        },
       ],
       composition: {
         rows: [
@@ -232,9 +302,30 @@ const productEntries: ProductEntry[] = [
         "Wyróżnia się ciemnobursztynową lub brunatną barwą, intensywnym zapachem oraz charakterystycznym, lekko ostrym smakiem. Jest doskonałym wyborem dla miłośników zdecydowanych i wyrazistych odmian miodu.",
       ],
       traditionalUse: [
-        "W literaturze apiterapeutycznej wymieniany w kontekście diety przy dolegliwościach układu krążenia.",
-        "Polecany jako urozmaicenie diety w okresach osłabienia i rekonwalescencji.",
-        "Ceniony ze względu na obecność naturalnych flawonoidów i kwasów fenolowych.",
+        {
+          heading: "Układ krążenia",
+          description:
+            "w apiterapii polecany w kontekście wspierania układu krążenia i ochrony naczyń krwionośnych.",
+        },
+        {
+          heading: "Rutyna i antyoksydanty",
+          description:
+            "składniki wymieniane w przekazanym materiale jako związane z właściwościami tej odmiany.",
+        },
+        {
+          heading: "Osłabienie organizmu",
+          description: "dostarcza naturalnych cukrów i składników mineralnych.",
+        },
+        {
+          heading: "Wsparcie odporności",
+          description:
+            "ceniony w apiterapii ze względu na właściwości przeciwutleniające i przeciwbakteryjne.",
+        },
+        {
+          heading: "Regeneracja organizmu",
+          description:
+            "polecany jako dodatek do diety w okresie rekonwalescencji.",
+        },
       ],
       composition: {
         rows: [
@@ -282,8 +373,25 @@ const productEntries: ProductEntry[] = [
         "Wyróżnia się przyjemnym, kwiatowo-ziołowym aromatem, delikatną kwaskowatością i stosunkowo szybką krystalizacją, podczas której uzyskuje jaśniejszą, często drobnoziarnistą konsystencję.",
       ],
       traditionalUse: [
-        "W poradnictwie apiterapeutycznym wymieniany jako dodatek do diety przy dolegliwościach układu moczowego.",
-        "Wyróżnia się obecnością naturalnych związków roślinnych, w tym flawonoidów i kwasów fenolowych.",
+        {
+          heading: "Układ moczowy",
+          description:
+            "w apiterapii polecany jako dodatek do diety przy dolegliwościach pęcherza i dróg moczowych.",
+        },
+        {
+          heading: "Wsparcie odporności",
+          description: "zawiera naturalne związki przeciwutleniające.",
+        },
+        {
+          heading: "Ochrona przed stresem oksydacyjnym",
+          description:
+            "właściwość wiązana z obecnością naturalnych antyoksydantów.",
+        },
+        {
+          heading: "Właściwości przeciwzapalne",
+          description:
+            "w literaturze apiterapeutycznej wiązane z obecnością flawonoidów i kwasów fenolowych.",
+        },
       ],
       composition: {
         rows: [
@@ -332,8 +440,29 @@ const productEntries: ProductEntry[] = [
         "Charakteryzuje się jasną, słomkową barwą, łagodnym smakiem i subtelnym kwiatowym aromatem. Dzięki charakterystycznym proporcjom fruktozy i glukozy krystalizuje wolniej niż wiele innych odmian miodu.",
       ],
       traditionalUse: [
-        "W poradnikach apiterapeutycznych wymieniany w kontekście dolegliwości układu pokarmowego i trawienia.",
-        "Dzięki delikatnemu smakowi sprawdza się jako dodatek do napojów podczas przeziębienia i kaszlu.",
+        {
+          heading: "Układ pokarmowy",
+          description:
+            "w apiterapii polecany jako uzupełnienie diety przy dolegliwościach trawiennych.",
+        },
+        {
+          heading: "Gardło i kaszel",
+          description: "stosowany podczas przeziębienia i podrażnienia gardła.",
+        },
+        {
+          heading: "Naturalna energia",
+          description:
+            "dostarcza naturalnych cukrów, pomagając uzupełnić zapotrzebowanie energetyczne.",
+        },
+        {
+          heading: "Łagodny smak",
+          description: "często wybierany przez rodziny ze starszymi dziećmi.",
+        },
+        {
+          heading: "Wyjątkowa delikatność",
+          description:
+            "długo zachowuje płynną konsystencję, jasną barwę i subtelny aromat.",
+        },
       ],
       composition: {
         rows: [
@@ -381,8 +510,30 @@ const productEntries: ProductEntry[] = [
         "Surowy propolis występuje w postaci nieregularnych bryłek i okruchów. Wyróżnia się silnym, żywicznym zapachem i zmienną barwą. W niższych temperaturach staje się kruchy, natomiast w cieple mięknie.",
       ],
       traditionalUse: [
-        "W literaturze apiterapeutycznej opisywany jako surowiec wykorzystywany do przygotowywania preparatów propolisowych.",
-        "Zainteresowanie propolisem wynika między innymi z jego charakterystycznego składu oraz badanej aktywności przeciwbakteryjnej i przeciwzapalnej.",
+        {
+          heading: "Górne drogi oddechowe",
+          description:
+            "surowiec wykorzystywany do przygotowywania preparatów stosowanych w apiterapii podczas infekcji dróg oddechowych.",
+        },
+        {
+          heading: "Działanie przeciwbakteryjne",
+          description:
+            "ekstrakty propolisowe wykazują aktywność przeciwdrobnoustrojową.",
+        },
+        {
+          heading: "Działanie przeciwgrzybicze",
+          description:
+            "ekstrakty propolisu wykazują aktywność wobec wybranych grzybów.",
+        },
+        {
+          heading: "Stany zapalne",
+          description:
+            "preparaty propolisowe stosowane są w apiterapii przy dolegliwościach skóry i błon śluzowych.",
+        },
+        {
+          heading: "Właściwości antyoksydacyjne",
+          description: "związane z obecnością flawonoidów i kwasów fenolowych.",
+        },
       ],
       composition: {
         title: "Składniki naturalne",
@@ -429,8 +580,25 @@ const productEntries: ProductEntry[] = [
         "Szczegółowy skład, stężenie i przeznaczenie potwierdzamy bezpośrednio przed zakupem.",
       ],
       traditionalUse: [
-        "Preparaty propolisowe są opisywane w poradnikach apiterapeutycznych w kontekście dolegliwości jamy ustnej, gardła oraz górnych dróg oddechowych.",
-        "Propolis ceniony jest ze względu na obecność naturalnych związków fenolowych i flawonoidów.",
+        {
+          heading: "Infekcje górnych dróg oddechowych",
+          description:
+            "preparaty propolisowe wykorzystywane są w apiterapii jako uzupełnienie postępowania podczas infekcji.",
+        },
+        {
+          heading: "Gardło i jama ustna",
+          description:
+            "odpowiednie preparaty propolisowe stosowane są przy dolegliwościach gardła, dziąseł i błon śluzowych.",
+        },
+        {
+          heading: "Właściwości przeciwbakteryjne i przeciwgrzybicze",
+          description: "charakterystyczne dla ekstraktów propolisowych.",
+        },
+        {
+          heading: "Właściwości przeciwzapalne i antyoksydacyjne",
+          description:
+            "wiązane z obecnością naturalnych związków fenolowych i flawonoidów.",
+        },
       ],
       composition: {
         title: "Skład produktu",
@@ -474,8 +642,31 @@ const productEntries: ProductEntry[] = [
         "Po wydobyciu z plastra pierzga zachowuje charakterystyczny kształt niewielkich koreczków. Jej smak, aromat i barwa zależą od roślin, z których pszczoły pozyskiwały pyłek.",
       ],
       traditionalUse: [
-        "W poradnikach apiterapeutycznych wymieniana jako uzupełnienie diety w okresach osłabienia, zwiększonego wysiłku i rekonwalescencji.",
-        "Ceniona ze względu na zróżnicowany skład obejmujący białka, aminokwasy, witaminy, minerały oraz kwasy organiczne.",
+        {
+          heading: "Odporność organizmu",
+          description:
+            "w apiterapii polecana jako uzupełnienie codziennej diety.",
+        },
+        {
+          heading: "Osłabienie i rekonwalescencja",
+          description:
+            "wykorzystywana w poradnictwie apiterapeutycznym w okresie powrotu do sił.",
+        },
+        {
+          heading: "Układ pokarmowy",
+          description:
+            "wymieniana w literaturze apiterapeutycznej w kontekście funkcjonowania przewodu pokarmowego.",
+        },
+        {
+          heading: "Uzupełnienie składników odżywczych",
+          description:
+            "zawiera naturalne białka, aminokwasy, witaminy, minerały i kwasy organiczne.",
+        },
+        {
+          heading: "Aktywność fizyczna",
+          description:
+            "polecana jako urozmaicenie diety w okresach zwiększonego wysiłku.",
+        },
       ],
       composition: {
         rows: [
@@ -523,8 +714,25 @@ const productEntries: ProductEntry[] = [
         "Połączenie tych składników tworzy charakterystyczną kompozycję o słodko-kwaskowatym smaku, delikatnie żywicznej nucie oraz bardziej ziarnistej konsystencji.",
       ],
       traditionalUse: [
-        "Połączenie miodu i pierzgi nawiązuje do zastosowań produktów pszczelich opisywanych w poradnictwie apiterapeutycznym, szczególnie w kontekście urozmaicania diety podczas osłabienia organizmu.",
-        "Łączy naturalne cukry miodowe ze składnikami odżywczymi pierzgi.",
+        {
+          heading: "Osłabienie organizmu",
+          description:
+            "połączenie miodu i pierzgi stosowane w apiterapii jako uzupełnienie diety.",
+        },
+        {
+          heading: "Odporność i rekonwalescencja",
+          description:
+            "produkty te wymieniane są w poradnictwie apiterapeutycznym w kontekście powrotu do sił.",
+        },
+        {
+          heading: "Naturalna energia",
+          description: "zawiera naturalne cukry miodowe.",
+        },
+        {
+          heading: "Uzupełnienie diety",
+          description:
+            "łączy składniki miodu z białkami, aminokwasami, witaminami i minerałami pierzgi.",
+        },
       ],
       composition: {
         headings: ["Grupa", "Charakterystyka"],
@@ -574,8 +782,31 @@ const productEntries: ProductEntry[] = [
         "Charakterystyczne granulki mogą przybierać różne odcienie żółci, pomarańczu i brązu. Ich barwa, zapach oraz smak zależą od roślin odwiedzanych przez pszczoły w okresie zbioru.",
       ],
       traditionalUse: [
-        "W literaturze apiterapeutycznej wymieniany jako składnik diety w okresach osłabienia, zwiększonego wysiłku fizycznego i rekonwalescencji.",
-        "Ceniony ze względu na naturalnie występujące białka, aminokwasy, witaminy, minerały i kwasy tłuszczowe.",
+        {
+          heading: "Odporność organizmu",
+          description:
+            "w poradnictwie apiterapeutycznym polecany jako uzupełnienie diety.",
+        },
+        {
+          heading: "Osłabienie i zmęczenie",
+          description:
+            "wykorzystywany w okresach zwiększonego wysiłku i rekonwalescencji.",
+        },
+        {
+          heading: "Układ pokarmowy i wątroba",
+          description:
+            "wymieniany w literaturze apiterapeutycznej w kontekście żywienia przy dolegliwościach tych narządów.",
+        },
+        {
+          heading: "Właściwości antyoksydacyjne",
+          description:
+            "związane z obecnością flawonoidów, karotenoidów i kwasów fenolowych.",
+        },
+        {
+          heading: "Uzupełnienie składników odżywczych",
+          description:
+            "zawiera białka, aminokwasy, witaminy, minerały oraz kwasy tłuszczowe.",
+        },
       ],
       allergyWarning:
         "Pyłek pszczeli może wywoływać reakcje alergiczne, również ciężkie, szczególnie u osób uczulonych na pyłki roślin.",
@@ -626,8 +857,19 @@ const productEntries: ProductEntry[] = [
         "Szczegółowy skład potwierdzamy bezpośrednio u producenta.",
       ],
       traditionalUse: [
-        "Ziołomiody są opisywane w literaturze apiterapeutycznej jako produkty łączące charakterystyczne cechy produktów pszczelich ze składnikami pochodzenia roślinnego.",
-        "Malinowy charakter produktu sprawia, że jest atrakcyjnym dodatkiem do ciepłych napojów w okresie jesienno-zimowym.",
+        {
+          heading: "Okres przeziębień",
+          description:
+            "polecany jako dodatek do ciepłych napojów podczas chłodniejszych miesięcy.",
+        },
+        {
+          heading: "Naturalna energia",
+          description: "dostarcza naturalnych cukrów.",
+        },
+        {
+          heading: "Osłabienie organizmu",
+          description: "stanowi urozmaicenie diety w okresie powrotu do sił.",
+        },
       ],
       composition: {
         title: "Skład produktu",
@@ -662,8 +904,15 @@ const productEntries: ProductEntry[] = [
         "Wyróżnia się słodkim smakiem z charakterystycznym, ziołowym posmakiem pokrzywy. To interesująca propozycja dla osób poszukujących mniej typowych smaków produktów pszczelich.",
       ],
       traditionalUse: [
-        "W literaturze apiterapeutycznej ziołomiód pokrzywowy opisywany jest w kontekście diety przy dolegliwościach układu moczowego.",
-        "Ceniony ze względu na charakterystyczny roślinny profil wynikający z wykorzystania składnika pokrzywowego.",
+        {
+          heading: "Układ moczowy",
+          description:
+            "w poradnictwie zielarskim i apiterapeutycznym wymieniany w kontekście dolegliwości dróg moczowych.",
+        },
+        {
+          heading: "Osłabienie organizmu",
+          description: "polecany jako urozmaicenie codziennej diety.",
+        },
       ],
       composition: {
         title: "Skład produktu",

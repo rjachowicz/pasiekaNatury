@@ -1,8 +1,10 @@
 ---
+import type { ProductTraditionalUseItem } from "../../../data/products";
+
 interface Props {
   title: string;
   paragraphs?: string[];
-  items?: string[];
+  items?: (string | ProductTraditionalUseItem)[];
 }
 
 const { title, paragraphs, items } = Astro.props;
@@ -16,7 +18,15 @@ const { title, paragraphs, items } = Astro.props;
   {items && items.length > 0 && (
     <ul>
       {items.map((item) => (
-        <li>{item}</li>
+        <li>
+          {typeof item === "string" ? (
+            item
+          ) : (
+            <>
+              <strong>{item.heading}</strong> – {item.description}
+            </>
+          )}
+        </li>
       ))}
     </ul>
   )}

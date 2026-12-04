@@ -22,9 +22,7 @@ const {
   giftBasket,
 } = product.content;
 const isClassicHoney = product.category === "honey";
-const applicationItems = import.meta.env.DEV ? traditionalUse : undefined;
-const applicationParagraphs =
-  usage && !applicationItems?.includes(usage) ? [usage] : undefined;
+const applicationParagraphs = usage ? [usage] : undefined;
 ---
 
 <section class="product-detail section--sm" aria-labelledby="product-title">
@@ -43,9 +41,9 @@ const applicationParagraphs =
         }
         paragraphs={introduction}
       />
-      {((applicationItems?.length ?? 0) > 0 || applicationParagraphs) && (
+      {((traditionalUse?.length ?? 0) > 0 || applicationParagraphs) && (
         <ProductTraditionalUseSection
-          items={applicationItems}
+          items={traditionalUse}
           paragraphs={applicationParagraphs}
         />
       )}
