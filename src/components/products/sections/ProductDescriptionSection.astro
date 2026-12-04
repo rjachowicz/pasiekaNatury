@@ -1,26 +1,27 @@
 ---
-import type { ProductDescriptionSection } from "../../../data/products";
-
 interface Props {
-  section?: ProductDescriptionSection;
-  fallback?: string;
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
 }
 
-const { section, fallback } = Astro.props;
+const { title, paragraphs, items } = Astro.props;
 ---
 
-{section ? (
-  <section class="product-description">
-    <h2>{section.title}</h2>
-    {section.paragraphs.map((paragraph) => (
-      <p>{paragraph}</p>
-    ))}
-  </section>
-) : (
-  <div class="product-description">
-    <p>{fallback}</p>
-  </div>
-)}
+<section class="product-description">
+  <h2>{title}</h2>
+  {paragraphs?.map((paragraph) => (
+    <p>{paragraph}</p>
+  ))}
+  {items && items.length > 0 && (
+    <ul>
+      {items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  )}
+  <slot />
+</section>
 
 <style>
   .product-description {
@@ -34,10 +35,14 @@ const { section, fallback } = Astro.props;
     line-height: 1.15;
     text-wrap: wrap;
   }
-  .product-description p {
+  .product-description p,
+  .product-description ul {
     max-width: 68ch;
   }
-  .product-description p + p {
-    margin-top: var(--space-1);
+  .product-description ul {
+    display: grid;
+    gap: 4px;
+    padding-inline-start: var(--space-3);
+    margin: 0;
   }
 </style>

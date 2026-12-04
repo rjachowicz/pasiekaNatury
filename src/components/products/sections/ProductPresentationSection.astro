@@ -13,12 +13,7 @@ const { product } = Astro.props;
 const hasLogo = isProductLogo(product);
 ---
 
-<div
-  class:list={[
-    "product-presentation",
-    { "product-presentation--photo": !hasLogo },
-  ]}
->
+<div class="product-presentation">
   <header class="product-presentation__intro">
     <p class="eyebrow eyebrow--line">
       {productCategoryLabels[product.category]}
@@ -26,116 +21,89 @@ const hasLogo = isProductLogo(product);
     <h1
       id="product-title"
       class:list={{
-        "product-presentation__title--long": product.name.length > 55,
+        "product-presentation__title--long": product.name.length > 40,
       }}
     >
       {product.name}
     </h1>
     <p class="product-presentation__lead">{product.shortDescription}</p>
   </header>
-  <div
-    class:list={[
-      "product-presentation__image",
-      { "product-presentation__image--logo": hasLogo },
-    ]}
-    style={{ "--product-image-position": product.imagePosition ?? "center" }}
-  >
-    <AssetImage
-      src={product.image}
-      sizes={
-        hasLogo
-          ? "(min-width: 48rem) 176px, 128px"
-          : "(min-width: 1376px) 553px, (min-width: 1200px) 41vw, (min-width: 48rem) 40vw, (min-width: 500px) 92vw, calc(100vw - 40px)"
-      }
-      widths={hasLogo ? [128, 176, 256, 352] : [320, 400, 560, 768, 1024]}
-      loading="eager"
-      fetchpriority="high"
-      alt={product.imageAlt}
-    />
-  </div>
-  <div class="product-presentation__body">
+  <div class="product-presentation__purchase">
+    <div
+      class:list={[
+        "product-presentation__image",
+        { "product-presentation__image--logo": hasLogo },
+      ]}
+    >
+      <AssetImage
+        src={product.image}
+        sizes={
+          hasLogo
+            ? "176px"
+            : "(min-width: 1376px) 520px, (min-width: 56.25rem) 38vw, (min-width: 500px) 92vw, calc(100vw - 40px)"
+        }
+        widths={hasLogo ? [176, 352] : [320, 400, 560, 768, 1024]}
+        loading="eager"
+        fetchpriority="high"
+        alt={product.imageAlt}
+      />
+    </div>
     <div class="product-presentation__offer">
       <ProductPackaging product={product} />
-      {product.priceOnRequest && (
-        <p class="product-presentation__price-note">
-          Cena zależy od składu i wielkości zestawu.
-        </p>
-      )}
       <Button href={`/kontakt?produkt=${encodeURIComponent(product.id)}`}>
         Zapytaj o produkt
       </Button>
     </div>
-    {product.details.length > 0 && (
-      <dl class="product-presentation__details">
-        {product.details.map((detail) => (
-          <div>
-            <dt>{detail.label}</dt>
-            <dd>{detail.value}</dd>
-          </div>
-        ))}
-      </dl>
-    )}
+  </div>
+  <div class="product-presentation__body">
     <slot />
   </div>
-  {Astro.slots.has("additional-description") && (
-    <div class="product-presentation__description">
-      <slot name="additional-description" />
-    </div>
-  )}
 </div>
 
 <style>
-  .product-presentation {
+  .product-presentation,
+  .product-presentation__purchase,
+  .product-presentation__body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
     gap: var(--space-3);
+    min-width: 0;
   }
   .product-presentation__intro h1 {
     margin-top: var(--space-1);
     font-size: clamp(2.125rem, 1.65rem + 2.2vw, 4.1rem);
     line-height: 1.02;
-    text-wrap: balance;
     hyphens: auto;
   }
   .product-presentation__intro .product-presentation__title--long {
-    font-size: clamp(1.875rem, 1.5rem + 1.65vw, 3.5rem);
-    line-height: 1.08;
+    font-size: clamp(2.125rem, 1.65rem + 1.7vw, 3.5rem);
   }
   .product-presentation__lead {
     max-width: 55ch;
     margin-top: var(--space-2);
-    color: var(--color-muted);
     font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
   }
   .product-presentation__image {
     overflow: hidden;
     border: var(--border);
     border-radius: var(--radius-card);
-    background: var(--color-soft);
+    background-color: var(--color-soft);
   }
   .product-presentation__image :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    object-position: var(--product-image-position);
   }
   .product-presentation__image--logo {
     display: grid;
     place-items: center;
-    padding: var(--space-3);
+    padding: var(--space-4);
   }
   .product-presentation__image--logo :global(img) {
-    width: min(100%, 128px);
-    object-fit: contain;
-    object-position: center;
-  }
-  .product-presentation__body {
-    display: grid;
-    gap: var(--space-3);
+    width: min(100%, 176px);
   }
   .product-presentation__offer {
     display: grid;
+    justify-items: start;
     gap: var(--space-2);
   }
   .product-presentation__offer :global(.product-packaging__quantity) {
@@ -145,86 +113,24 @@ const hasLogo = isProductLogo(product);
     :global(.product-packaging__price--on-request dd) {
     font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
   }
-  .product-presentation__price-note {
-    margin-top: calc(var(--space-1) * -1);
-    color: var(--color-muted);
-    font-size: var(--text-small);
-  }
-  .product-presentation__details {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: var(--space-2) var(--space-3);
-    padding-block: var(--space-2);
-    margin: 0;
-    border-block: var(--border);
-  }
-  .product-presentation__details dt {
-    color: var(--color-muted);
-    font-size: var(--text-eyebrow);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .product-presentation__details dd {
-    margin: 4px 0 0;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-  .product-presentation__description {
-    display: grid;
-    align-items: start;
-    gap: var(--space-3);
-    padding-top: var(--space-3);
-    border-top: var(--border);
-  }
-  @media (min-width: 48rem) {
+  @media (min-width: 56.25rem) {
     .product-presentation {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
       grid-template-areas:
-        "image intro"
-        "image body"
-        "description description";
-      grid-template-rows: auto 1fr auto;
-      column-gap: clamp(2rem, 4vw, 4rem);
+        "purchase intro"
+        "purchase body";
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      column-gap: var(--space-grid);
     }
     .product-presentation__intro {
       grid-area: intro;
     }
-    .product-presentation__image {
-      grid-area: image;
+    .product-presentation__purchase {
+      grid-area: purchase;
     }
     .product-presentation__body {
       grid-area: body;
-    }
-    .product-presentation__image--logo {
-      padding: var(--space-5);
-    }
-    .product-presentation__image--logo :global(img) {
-      width: min(100%, 176px);
-    }
-    .product-presentation__offer {
-      justify-items: start;
-    }
-    .product-presentation__description {
-      grid-area: description;
-    }
-    .product-presentation__description:where(:has(> :nth-child(2))) {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      column-gap: clamp(2rem, 4vw, 4rem);
-    }
-  }
-  @media (min-width: 75rem) {
-    .product-presentation--photo:has(.product-presentation__description) {
-      grid-template-areas:
-        "image intro"
-        "image body"
-        "image description";
-      grid-template-rows: auto auto 1fr;
-    }
-    .product-presentation--photo .product-presentation__description {
-      grid-template-columns: minmax(0, 1fr);
-      padding-top: 0;
-      border: 0;
     }
   }
 </style>

@@ -1,0 +1,79 @@
+---
+import type { ProductContent } from "../../../data/products";
+import ProductDescriptionSection from "./ProductDescriptionSection.astro";
+
+interface Props {
+  composition: NonNullable<ProductContent["composition"]>;
+  isClassicHoney: boolean;
+}
+
+const { composition, isClassicHoney } = Astro.props;
+const {
+  rows,
+  title = "Witaminy, minerały i składniki naturalne",
+  headings = ["Grupa", "Typowe składniki"],
+} = composition;
+---
+
+<ProductDescriptionSection title={title}>
+  <table class="product-composition" aria-label={title}>
+    <thead>
+      <tr>
+        {headings.map((heading) => (
+          <th scope="col">{heading}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(({ label, value }) => (
+        <tr>
+          <th scope="row">{label}</th>
+          <td>{value}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</ProductDescriptionSection>
+
+<style>
+  .product-composition {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .product-composition thead th {
+    background-color: var(--color-soft);
+  }
+  .product-composition th:first-child {
+    width: 35%;
+  }
+  .product-composition th,
+  .product-composition td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: var(--border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .product-composition th {
+    font-weight: 600;
+  }
+  .product-composition__note {
+    max-width: 68ch;
+    font-size: var(--text-small);
+  }
+  @media (max-width: 639px) {
+    .product-composition th:first-child {
+      width: 44%;
+    }
+    .product-composition tbody th {
+      font-size: var(--text-small);
+    }
+    .product-composition th,
+    .product-composition td {
+      padding-inline: var(--space-1);
+    }
+  }
+</style>
