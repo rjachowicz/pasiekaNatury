@@ -15,7 +15,7 @@ export const productCategories = [
   },
   {
     id: "flavored-honey",
-    label: "Kompozycje na bazie miodu kremowanego",
+    label: "Miody kremowane",
     slug: "miody-kremowane-z-dodatkami",
   },
   {
