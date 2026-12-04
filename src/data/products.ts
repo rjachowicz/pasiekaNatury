@@ -9,12 +9,18 @@ export interface ProductPackaging {
   priceGrosze: number;
 }
 
+export interface ProductDescriptionSection {
+  title: string;
+  paragraphs: string[];
+}
+
 export interface Product {
   id: string;
   name: string;
   category: ProductCategory;
   shortDescription: string;
   description: string;
+  descriptionSections?: ProductDescriptionSection[];
   image: ImageAssetPath;
   imageAlt: string;
   imagePosition?: string;
@@ -38,15 +44,40 @@ const placeholderAlt = "Logo Pasieki 100% Natury";
 export const isProductLogo = (product: Pick<Product, "image">) =>
   product.image === placeholderImage;
 
-export const products: Product[] = [
+type ProductEntry = Omit<Product, "description" | "descriptionSections"> &
+  (
+    | { description: string; descriptionSections?: never }
+    | { description?: never; descriptionSections: ProductDescriptionSection[] }
+  );
+
+const productEntries: ProductEntry[] = [
   {
     id: "spadziowy",
     name: "Miód spadziowy iglasty",
     category: "honey",
     shortDescription:
       "Ciemny miód ze spadzi drzew iglastych, o leśnym aromacie, subtelnej żywicznej nucie i umiarkowanej słodyczy.",
-    description:
-      "Pszczoły zbierają spadź z igieł i gałązek drzew iglastych. To słodka substancja pozostawiana przez owady żywiące się sokiem roślinnym. Pochodzenie surowca odróżnia ten miód od odmian nektarowych i wpływa na jego smak. Zwykle ma ciemną barwę, głęboki leśny aromat i delikatną żywiczną nutę, która pozostaje wyczuwalna po pierwszej fali słodyczy. Odcień i intensywność smaku mogą się różnić między zbiorami. W kuchni warto zestawić go z razowym pieczywem lub dojrzewającym serem. Pasuje też do marynaty z musztardą, w której jego aromat pozostaje wyczuwalny obok ostrzejszych składników.",
+    descriptionSections: [
+      {
+        title: "Pochodzenie i smak",
+        paragraphs: [
+          "Pszczoły zbierają spadź z igieł i gałązek drzew iglastych. To słodka wydzielina owadów żywiących się sokiem roślinnym. Odmienny surowiec przekłada się na profil miodu: zwykle ciemną barwę, głęboki leśny aromat, umiarkowaną słodycz i żywiczny posmak.",
+        ],
+      },
+      {
+        title: "Skład miodów spadziowych",
+        paragraphs: [
+          "W porównaniu z miodami nektarowymi miody spadziowe zazwyczaj zawierają więcej składników mineralnych oraz oligosacharydów, takich jak melecytoza. W badanych polskich miodach spadziowych stwierdzano potas, magnez i wapń, a także związki fenolowe pochodzenia roślinnego. W próbkach miodu ze spadzi iglastej oznaczano również prolinę, jeden z aminokwasów, oraz aktywność α-amylazy, enzymu rozkładającego skrobię.",
+          "Udział tych składników zależy od pochodzenia spadzi i zbioru. Również odcień miodu i intensywność żywicznej nuty mogą się zmieniać między partiami.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Leśny aromat dobrze komponuje się z razowym pieczywem i dojrzewającym serem.",
+        ],
+      },
+    ],
     details: [
       { label: "Pochodzenie", value: "Spadź z drzew iglastych" },
       { label: "Profil", value: "Leśny i żywiczny" },
@@ -63,8 +94,26 @@ export const products: Product[] = [
     category: "honey",
     shortDescription:
       "Zwykle łagodny i kwiatowy. Jego barwa, zapach i konsystencja zmieniają się wraz z tym, co kwitnie w porze zbioru.",
-    description:
-      "W miodzie wielokwiatowym spotykają się nektary kilku gatunków roślin kwitnących w tym samym czasie. To, które kwiaty pszczoły znajdą w pobliżu pasieki w danym sezonie, wpływa na odcień miodu, jego aromat i tempo krystalizacji. Zwykle przeważają łagodne nuty kwiatowe, choć w jednym zbiorze mogą być subtelne, a w innym bardziej wyraźne. Za słodycz odpowiadają przede wszystkim naturalnie występujące w miodzie cukry, glukoza i fruktoza. Dzięki łagodnemu smakowi miód pasuje zarówno do herbaty, jak i do śniadania z owsianką, jogurtem lub pieczywem. Można nim również dosłodzić desery i domowe wypieki.",
+    descriptionSections: [
+      {
+        title: "Kwiaty i pora zbioru",
+        paragraphs: [
+          "Do miodu wielokwiatowego trafia nektar różnych roślin kwitnących w zasięgu lotu pszczół. Zmieniająca się w sezonie dostępność kwiatów sprawia, że wcześniejsze i późniejsze zbiory mogą mieć inny smak, barwę i aromat. Kwiatowy profil bywa od subtelnego po wyrazisty.",
+        ],
+      },
+      {
+        title: "Skład i konsystencja",
+        paragraphs: [
+          "Główne cukry miodu to glukoza i fruktoza. Oprócz nich i wody w miodach wielokwiatowych występują w mniejszych ilościach między innymi kwasy organiczne i składniki mineralne. Proporcje cukrów oraz ilość wody wpływają na tempo krystalizacji, dlatego partie różnią się także stopniem płynności i ziarnistością.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Łagodniejsze zbiory dobrze sprawdzają się jako dodatek do herbaty lub owsianki.",
+        ],
+      },
+    ],
     details: [
       { label: "Pochodzenie", value: "Nektar wielu roślin" },
       { label: "Profil", value: "Zmienny sezonowo" },
@@ -82,8 +131,26 @@ export const products: Product[] = [
     category: "honey",
     shortDescription:
       "Nektar lipy daje mu mocny kwiatowo-ziołowy zapach i słodycz, po której może pojawić się lekko ostra nuta.",
-    description:
-      "Zapach kwiatów lipy jest wyczuwalny zaraz po otwarciu słoika i przechodzi w ziołową nutę. Miód z ich nektaru jest słodki, a w finiszu bywa lekko ostry lub gorzkawy. Barwa zależy od zbioru i zmienia się w miarę naturalnej krystalizacji. Gdy w miodzie tworzą się kryształki cukru, zwykle jaśnieje i może nabrać drobnoziarnistej konsystencji. W chłodniejsze dni tradycyjnie dodaje się go do herbaty i naparów, gdzie lipowy zapach dobrze komponuje się z cytryną. W kuchni pasuje również do twarogu, pieczonych gruszek i prostych sosów sałatkowych.",
+    descriptionSections: [
+      {
+        title: "Pochodzenie i aromat",
+        paragraphs: [
+          "Miód lipowy powstaje głównie z nektaru kwiatów lipy. Jego zapach łączy intensywną nutę kwiatową z ziołową, a po początkowej słodyczy może pojawić się lekko ostry lub gorzkawy posmak.",
+        ],
+      },
+      {
+        title: "Skład i krystalizacja",
+        paragraphs: [
+          "Podstawę składu stanowią fruktoza i glukoza. W badanych próbkach miodów lipowych oznaczano także składniki mineralne, w tym potas i wapń, oraz związki fenolowe. Ich ilość zależy od pochodzenia i zbioru. W miarę naturalnej krystalizacji miód zwykle jaśnieje i może przybrać drobnoziarnistą konsystencję.",
+        ],
+      },
+      {
+        title: "Tradycyjne podanie",
+        paragraphs: [
+          "Miód lipowy tradycyjnie dodaje się do herbaty i naparów. Jego kwiatowo-ziołowy aromat dobrze współgra z cytryną.",
+        ],
+      },
+    ],
     details: [
       { label: "Pochodzenie", value: "Nektar kwiatów lipy" },
       { label: "Profil", value: "Lipowy i lekko ziołowy" },
@@ -100,8 +167,26 @@ export const products: Product[] = [
     category: "honey",
     shortDescription:
       "Ciemnobursztynowy lub brunatny, o mocnym aromacie gryki i korzennym smaku z lekko piekącym finiszem.",
-    description:
-      "Miód gryczany powstaje z nektaru kwiatów gryki i należy do najbardziej wyrazistych odmian nektarowych. W płynnej postaci bywa ciemnobursztynowy albo brunatny. Z czasem naturalnie krystalizuje i może nabrać ziarnistej konsystencji. Ma intensywny zapach i korzenny smak, a po początkowej słodyczy zostawia na języku lekko piekącą nutę. To dobry wybór dla osób, które lubią, gdy smak miodu pozostaje na pierwszym planie. Jest wyraźnie wyczuwalny w czarnej herbacie i na kromce żytniego chleba. W pierniku dobrze współgra z przyprawami, a w sosie musztardowym równoważy ostrość i kwasowość.",
+    descriptionSections: [
+      {
+        title: "Pochodzenie i smak",
+        paragraphs: [
+          "Nektar kwiatów gryki daje miód o intensywnym aromacie i korzennym smaku z lekko piekącym finiszem. W stanie płynnym ma zwykle barwę od ciemnobursztynowej do brunatnej. Z czasem naturalnie krystalizuje i może nabrać ziarnistej konsystencji.",
+        ],
+      },
+      {
+        title: "Charakterystyczny skład",
+        paragraphs: [
+          "W próbkach polskich miodów gryczanych oznaczano związki fenolowe, między innymi kwas kawowy i pinocembrynę, która należy do flawonoidów. W badaniach tej odmiany stwierdzano też składniki mineralne, w tym potas, wapń i magnez. Zawartość tych związków i pierwiastków może się różnić między zbiorami.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Wyrazisty smak miodu gryczanego dobrze współgra z korzennymi przyprawami w pierniku.",
+        ],
+      },
+    ],
     details: [
       { label: "Pochodzenie", value: "Nektar kwiatów gryki" },
       { label: "Profil", value: "Zdecydowany i korzenny" },
@@ -117,8 +202,26 @@ export const products: Product[] = [
     category: "honey",
     shortDescription:
       "Późnoletni miód o kwiatowo-ziołowym aromacie i lekko kwaskowatym finiszu. Zwykle szybko krystalizuje.",
-    description:
-      "Nawłoć kwitnie pod koniec lata i dostarcza pszczołom nektaru, gdy wiele roślin zakończyło już kwitnienie. Z tego późnego pożytku powstaje miód pachnący kwiatami i ziołami. Słodycz przechodzi w delikatną kwaskowatość, a w niektórych partiach w lekką goryczkę. To właśnie finisz odróżnia go od łagodniejszych miodów kwiatowych. Zwykle stosunkowo szybko krystalizuje i przybiera jaśniejszą, drobnoziarnistą postać. Jego aromat dobrze wypada w jogurcie naturalnym i w deserach z dojrzałymi owocami. Ziołowa nuta pasuje również do dressingu z oliwą i odrobiną octu oraz do herbaty, której smak ma pozostać lekko kwaskowaty.",
+    descriptionSections: [
+      {
+        title: "Późnoletni pożytek",
+        paragraphs: [
+          "Nawłoć kwitnie pod koniec lata, gdy wiele innych roślin zakończyło już kwitnienie. Z jej nektaru powstaje miód o kwiatowo-ziołowym aromacie. Po słodyczy pojawia się delikatna kwaskowatość, a czasem lekka goryczka. Zwykle dość szybko krystalizuje, jaśnieje i staje się drobnoziarnisty.",
+        ],
+      },
+      {
+        title: "Związki fenolowe",
+        paragraphs: [
+          "W próbkach polskiego miodu nawłociowego wykrywano naturalnie występujące związki fenolowe, w tym kwas wanilinowy i kawowy oraz flawonoidy, takie jak pinocembryna. Profil tych związków zależy między innymi od składu pożytku i warunków zbioru.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Lekko kwaskowaty finisz jest wyczuwalny po dodaniu miodu do jogurtu naturalnego.",
+        ],
+      },
+    ],
     details: [
       { label: "Pochodzenie", value: "Późnoletni pożytek nawłociowy" },
       { label: "Profil", value: "Kwiatowo-ziołowy" },
@@ -135,8 +238,26 @@ export const products: Product[] = [
     category: "honey",
     shortDescription:
       "Bardzo jasny miód o łagodnej słodyczy i subtelnym kwiatowym aromacie. Zwykle długo pozostaje płynny.",
-    description:
-      "Nazwa tego miodu pochodzi od robinii akacjowej, której kwiaty są jego głównym źródłem nektaru. W płynnej postaci zwykle ma bardzo jasną, słomkową barwę. Pachnie subtelnie kwiatowo, a po łagodnej słodyczy pozostawia delikatny finisz. Duży udział fruktozy w stosunku do glukozy sprzyja powolnej krystalizacji, dlatego miód akacjowy zazwyczaj dłużej pozostaje płynny niż wiele innych odmian. Łatwo polać nim naleśniki lub dodać go do jogurtu, owsianki czy deseru z owocami. Jego smak pozwala też dosłodzić herbatę i domowe napoje z zachowaniem aromatu pozostałych składników.",
+    descriptionSections: [
+      {
+        title: "Pochodzenie i profil smakowy",
+        paragraphs: [
+          "Miód akacjowy pochodzi głównie z nektaru białych kwiatów robinii akacjowej (Robinia pseudoacacia). W postaci płynnej ma zwykle bardzo jasną, słomkową barwę. Jego łagodnej słodyczy towarzyszy subtelny kwiatowy zapach.",
+        ],
+      },
+      {
+        title: "Dlaczego długo pozostaje płynny",
+        paragraphs: [
+          "W miodzie akacjowym udział fruktozy jest zwykle wyraźnie większy niż udział glukozy. To głównie glukoza tworzy kryształy, dlatego przy takim stosunku cukrów miód akacjowy przeważnie krystalizuje wolniej niż wiele innych odmian. Tempo zależy również od warunków przechowywania.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Płynną postacią miodu łatwo polać naleśniki lub owoce, zachowując na pierwszym planie ich smak.",
+        ],
+      },
+    ],
     details: [
       { label: "Pochodzenie", value: "Nektar robinii akacjowej" },
       { label: "Profil", value: "Łagodny i kwiatowy" },
@@ -152,8 +273,24 @@ export const products: Product[] = [
     category: "bee-product",
     shortDescription:
       "Nieregularne kawałki kitu pszczelego o mocnym, żywicznym zapachu. Ich barwa zależy od źródła żywic.",
-    description:
-      "Kit pszczeli, czyli propolis, powstaje z lepkich substancji roślinnych, które pszczoły zbierają między innymi z pąków drzew i łączą z woskiem. W ulu wypełniają nim szczeliny i pokrywają niektóre powierzchnie. Surowy propolis ma postać nieregularnych bryłek lub okruchów o mocnym, żywicznym zapachu. Ich kolor, od jaśniejszych po ciemniejsze odcienie brązu, zależy od roślin, z których pochodzą żywice. W chłodzie kawałki bywają kruche, a w cieple miękną. W tej postaci propolis zachowuje strukturę kitu, podczas gdy przetworzone formy mogą być płynne. Propolis i inne produkty pszczele mogą wywoływać reakcje alergiczne.",
+    descriptionSections: [
+      {
+        title: "Jak pszczoły wytwarzają kit",
+        paragraphs: [
+          "Pszczoły zbierają lepkie żywice między innymi z pąków drzew i łączą je z woskiem. Powstałym w ten sposób kitem uszczelniają szczeliny ula i pokrywają wybrane powierzchnie wewnątrz gniazda.",
+        ],
+      },
+      {
+        title: "Skład i postać",
+        paragraphs: [
+          "Propolis zawiera żywice i wosk, a w badanych próbkach wykrywano również związki fenolowe, w tym flawonoidy. Skład zależy od roślin dostępnych pszczołom. Surowy kit ma postać nieregularnych bryłek albo okruchów o silnym, żywicznym zapachu i barwie od jasnego do ciemnego brązu. W chłodzie jest kruchy, a w cieple mięknie.",
+        ],
+      },
+      {
+        title: "Informacja o alergiach",
+        paragraphs: ["Kontakt z propolisem może wywołać reakcję alergiczną."],
+      },
+    ],
     details: [
       { label: "Forma", value: "Surowy kit pszczeli" },
       { label: "Charakter", value: "Żywiczny i wyrazisty" },
@@ -169,8 +306,20 @@ export const products: Product[] = [
     category: "bee-product",
     shortDescription:
       "Płynna postać żywicznego kitu pszczelego w opakowaniu 30 ml. Skład i przeznaczenie potwierdzamy telefonicznie.",
-    description:
-      "Propolis w kroplach to przetworzona, płynna postać kitu pszczelego. W ulu kit jest zwartą masą z substancji żywicznych zbieranych przez pszczoły. W katalogu oferujemy go także w surowej postaci, w nieregularnych kawałkach. Wersja w kroplach jest dostępna w opakowaniu o objętości netto 30 ml. Sama objętość opakowania opisuje ilość płynu, a o ilości propolisu w produkcie mówi jego stężenie. Szczegółowy skład, stężenie i przeznaczenie tej wersji potwierdzamy telefonicznie przed zakupem. W rozmowie można również zapytać o informacje podane na etykiecie.",
+    descriptionSections: [
+      {
+        title: "Płynna postać kitu pszczelego",
+        paragraphs: [
+          "Surowcem tej postaci produktu jest propolis, czyli kit wytwarzany przez pszczoły z żywic roślinnych i wosku. W katalogu jest dostępny również jako surowe, nieregularne bryłki.",
+        ],
+      },
+      {
+        title: "Informacje o produkcie",
+        paragraphs: [
+          "Skład, stężenie i przeznaczenie produktu potwierdzamy telefonicznie. Propolis może wywołać reakcję alergiczną.",
+        ],
+      },
+    ],
     details: [
       { label: "Forma", value: "Płynna" },
       { label: "Charakter", value: "Produkt pszczeli" },
@@ -186,8 +335,20 @@ export const products: Product[] = [
     category: "bee-product",
     shortDescription:
       "Zwarte koreczki z komórek plastra, gdzie dojrzewa ubity przez pszczoły pyłek. Mają lekko kwaskowaty smak.",
-    description:
-      "W ulu pszczoły ubijają zebrany pyłek w komórkach plastra i łączą go z miodem. Podczas przechowywania pyłek przechodzi naturalną fermentację. Tak powstaje pierzga, zapas pokarmu dla pszczół. Po wyjęciu z plastra zachowuje kształt komórek i tworzy niewielkie, zwarte koreczki. To inna postać niż sypkie granulki pyłku przynoszone do ula na odnóżach. Pierzga ma lekko kwaskowaty smak, w którym można wyczuć także żywiczną nutę. Koreczki mogą różnić się barwą, zapachem i intensywnością smaku, ponieważ ich skład zależy od tego, jakie rośliny pszczoły odwiedzały w czasie zbioru.",
+    descriptionSections: [
+      {
+        title: "Dojrzewanie w plastrze",
+        paragraphs: [
+          "Pszczoły ubijają pyłek w komórkach plastra i łączą go z miodem. Podczas dojrzewania zachodzą procesy fermentacji z udziałem bakterii kwasu mlekowego. Powstała pierzga stanowi zapas pokarmu w ulu. Po wydobyciu zachowuje kształt komórek w postaci niewielkich, zwartych koreczków.",
+        ],
+      },
+      {
+        title: "Skład i smak",
+        paragraphs: [
+          "W pierzdze występują między innymi węglowodany, białka, tłuszcze i kwasy organiczne. Skład zależy od roślin, z których zebrano pyłek. Z tego samego powodu poszczególne zbiory mogą różnić się barwą i aromatem. W smaku zwykle wyczuwalna jest lekka kwaskowatość, czasem z żywiczną nutą.",
+        ],
+      },
+    ],
     details: [
       { label: "Forma", value: "Koreczki z komórek plastra" },
       { label: "Charakter", value: "Żywiczny i lekko kwaskowaty" },
@@ -202,8 +363,26 @@ export const products: Product[] = [
     category: "bee-product",
     shortDescription:
       "Słodycz miodu łagodzi kwaskowaty smak pierzgi, pozostawiając w tle jej charakterystyczną żywiczną nutę.",
-    description:
-      "W tym połączeniu najpierw wyczuwa się słodycz miodu, a po chwili delikatną kwaskowatość i żywiczny posmak pierzgi. Pierzga powstaje w plastrze. Pszczoły ubijają w jego komórkach pyłek i łączą go z miodem, po czym pyłek dojrzewa w procesie naturalnej fermentacji. Po połączeniu z miodem pierzga nadaje całości bardziej ziarnistą konsystencję, a jej smak staje się łagodniejszy niż w postaci osobnych koreczków. To połączenie można wymieszać z jogurtem naturalnym, dodać do owsianki lub podać z twarogiem. Sprawdza się tam, gdzie oprócz słodyczy przydaje się lekko kwaskowaty akcent.",
+    descriptionSections: [
+      {
+        title: "Dwa składniki",
+        paragraphs: [
+          "Bazę stanowi miód, w którym głównymi cukrami są fruktoza i glukoza. Pierzga to z kolei pyłek ubity przez pszczoły w komórkach plastra, połączony z miodem i dojrzewający w procesie fermentacji. W pierzdze naturalnie występują między innymi białka, węglowodany i kwasy organiczne.",
+        ],
+      },
+      {
+        title: "Smak i konsystencja",
+        paragraphs: [
+          "Miód łagodzi kwaskowatość pierzgi. Po początkowej słodyczy pozostaje delikatny, żywiczny posmak, a cząstki pierzgi nadają całości ziarnistość.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Połączenie można wymieszać z jogurtem naturalnym. Jogurt uwydatnia lekko kwaskowaty smak i ziarnistość pierzgi.",
+        ],
+      },
+    ],
     details: [
       { label: "Forma", value: "Pierzga połączona z miodem" },
       { label: "Charakter", value: "Słodki i lekko kwaskowaty" },
@@ -220,8 +399,26 @@ export const products: Product[] = [
     category: "bee-product",
     shortDescription:
       "Suche granulki pyłku kwiatowego w różnych odcieniach, o smaku i zapachu zależnych od odwiedzanych roślin.",
-    description:
-      "Podczas odwiedzania kwiatów pszczoły zbierają ziarna pyłku, zwilżają je i zlepiają w drobne grudki. Przynoszą je do ula na tylnych odnóżach. Tak powstają obnóża pyłkowe, widoczne w produkcie jako suche granulki. Jedne bywają jasnożółte, inne pomarańczowe lub ciemniejsze, zależnie od źródła botanicznego. Z tego samego powodu poszczególne zbiory różnią się zapachem i smakiem, od łagodnie kwiatowego po bardziej roślinny. W pyłku naturalnie występują między innymi węglowodany, białka i tłuszcze, których udział zależy od rośliny. Ziarnista postać dobrze pasuje do jogurtu, owsianki lub musli, gdzie urozmaica konsystencję potrawy.",
+    descriptionSections: [
+      {
+        title: "Od kwiatu do ula",
+        paragraphs: [
+          "Pszczoły zwilżają ziarna pyłku i zlepiają je w drobne grudki, które przenoszą do ula na tylnych odnóżach. Te obnóża w gotowym produkcie mają postać suchych granulek. Kolor, od jasnożółtego po pomarańczowy lub ciemniejszy, zależy od odwiedzanych roślin. Ich różnorodność przekłada się też na zapach i smak poszczególnych zbiorów.",
+        ],
+      },
+      {
+        title: "Naturalny skład",
+        paragraphs: [
+          "Ziarna pyłku zawierają węglowodany, białka i tłuszcze. Ich udział zależy od gatunków roślin, z których pszczoły zebrały pyłek.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Suche granulki można dodać do musli lub jogurtu dla urozmaicenia konsystencji.",
+        ],
+      },
+    ],
     details: [
       { label: "Forma", value: "Suche, ziarniste granulki" },
       { label: "Charakter", value: "Naturalnie zmienny roślinny" },
@@ -238,8 +435,20 @@ export const products: Product[] = [
     category: "herbal-honey",
     shortDescription:
       "Słodki, z wyraźną nutą malin. Owocowy smak pasuje do herbaty, twarogu i prostych deserów.",
-    description:
-      "Malinowa nuta w tym ziołomiodzie pochodzi ze składnika malinowego przetwarzanego przez pszczoły. Słodki smak ma wyraźny owocowy akcent. Ziołomiód stanowi odrębny produkt od miodu nektarowego, który pszczoły wytwarzają z nektaru kwiatów, oraz od naszej kremowanej kompozycji, w której liofilizowana malina jest dodatkiem do miodu wielokwiatowego. W kuchni ziołomiód można dodać do herbaty, wymieszać z twarogiem lub wykorzystać do dosłodzenia deseru na bazie jogurtu. Łączy się też z pieczonym jabłkiem, nadając mu malinowy posmak. Dokładny skład ziołomiodu i dostępność danej partii potwierdzamy telefonicznie.",
+    descriptionSections: [
+      {
+        title: "Sposób powstawania",
+        paragraphs: [
+          "Malinowa nuta ziołomiodu pochodzi ze składnika malinowego obecnego w pożytku przetwarzanym przez pszczoły. W kremowanej kompozycji malinowej smak pochodzi natomiast z liofilizowanej maliny dodanej do gotowego miodu wielokwiatowego. Szczegółowy skład ziołomiodu potwierdzamy telefonicznie.",
+        ],
+      },
+      {
+        title: "Smak i podanie",
+        paragraphs: [
+          "W słodkim smaku ziołomiodu wyraźnie zaznacza się owocowa nuta malin. Jest wyczuwalna także po dodaniu do herbaty lub twarogu.",
+        ],
+      },
+    ],
     details: [
       { label: "Rodzaj", value: "Ziołomiód malinowy" },
       { label: "Profil", value: "Słodki i owocowy" },
@@ -256,8 +465,20 @@ export const products: Product[] = [
     category: "herbal-honey",
     shortDescription:
       "Roślinna nuta pokrzywy przełamuje słodycz i zostawia ziołowy posmak, który dobrze komponuje się z naparami.",
-    description:
-      "W tym ziołomiodzie słodycz ustępuje miejsca wyraźnej roślinnej nucie. Jego ziołowy profil pochodzi ze składnika pokrzywowego przetwarzanego przez pszczoły. To odrębny rodzaj produktu od klasycznych miodów nektarowych, których smak kształtują przede wszystkim odwiedzane przez pszczoły kwiaty. Wśród ziołomiodów z naszej pasieki odmiana pokrzywowa wyróżnia się zwłaszcza smakiem pozostającym po przełknięciu. Dobrze pasuje do naparu ziołowego, twarogu i pieczywa, a w dressingu z cytryną dodaje słodyczy i roślinnego akcentu. Jeśli chcesz poznać dokładny skład ziołomiodu lub sprawdzić dostępność danej partii, skontaktuj się z nami telefonicznie.",
+    descriptionSections: [
+      {
+        title: "Sposób powstawania",
+        paragraphs: [
+          "Ziołomiód powstaje, gdy pszczoły przetwarzają przygotowany pożytek z dodatkiem roślinnym. W tej odmianie za charakterystyczną ziołową nutę odpowiada składnik pokrzywowy. Szczegółowy skład potwierdzamy telefonicznie.",
+        ],
+      },
+      {
+        title: "Smak i podanie",
+        paragraphs: [
+          "Po początkowej słodyczy pozostaje wyczuwalny roślinny posmak pokrzywy. Dobrze komponuje się z aromatem naparu ziołowego.",
+        ],
+      },
+    ],
     details: [
       { label: "Rodzaj", value: "Ziołomiód pokrzywowy" },
       { label: "Profil", value: "Roślinny i ziołowy" },
@@ -274,8 +495,20 @@ export const products: Product[] = [
     category: "other",
     shortDescription:
       "Zestawy z produktami naszej pasieki. Zawartość i oprawę dobieramy indywidualnie do okazji i gustu obdarowanej osoby.",
-    description:
-      "Kosze komponujemy z produktów naszej pasieki, dobierając zawartość do okazji i upodobań obdarowanej osoby. Możemy przygotować zestaw na urodziny, święta lub jako podziękowanie. Przy wyborze warto powiedzieć nam, czy osoba, która dostanie prezent, woli łagodne smaki, czy chętnie sięga po bardziej wyraziste produkty pszczele. To pomaga dobrać zawartość z aktualnej oferty. Dbamy też o estetyczne ułożenie produktów i oprawę odpowiednią do okazji. Szczegóły ustalamy telefonicznie. Podczas rozmowy uzgadniamy, co znajdzie się w koszu, jak duży będzie zestaw i jak możemy go przygotować.",
+    descriptionSections: [
+      {
+        title: "Dobór produktów i oprawy",
+        paragraphs: [
+          "Kosze komponujemy z dostępnych produktów pasieki, uwzględniając okoliczność i upodobania osoby obdarowywanej. Do zawartości dobieramy estetyczną oprawę odpowiednią na święta, jubileusz lub jako podziękowanie.",
+        ],
+      },
+      {
+        title: "Ustalenie szczegółów",
+        paragraphs: [
+          "Podczas rozmowy telefonicznej uzgadniamy z klientem wybór produktów, rozmiar i oprawę kosza. Na podstawie tych ustaleń podajemy cenę zestawu.",
+        ],
+      },
+    ],
     details: [
       { label: "Rodzaj", value: "Zestaw prezentowy" },
       {
@@ -299,8 +532,26 @@ export const products: Product[] = [
     category: "flavored-honey",
     shortDescription:
       "Owocowa słodycz liofilizowanego jabłka i świeża nuta mięty na gładkiej bazie kremowanego miodu wielokwiatowego.",
-    description:
-      "Łagodna baza z kremowanego miodu wielokwiatowego nadaje tej kompozycji aksamitną konsystencję. W smaku na początku wyczuwa się słodycz jabłka, po której mięta zostawia świeżą nutę. Jabłko suszy się metodą liofilizacji. Woda z zamrożonego owocu jest usuwana pod obniżonym ciśnieniem, co pomaga zachować jego smak, zapach i barwę. Dzięki gładkiej konsystencji kompozycja łatwo rozsmarowuje się na pieczywie i naleśnikach. W jogurcie naturalnym lub deserze z twarogiem daje wyraźny owocowo-ziołowy akcent. Można też dodać ją do herbaty albo spróbować samej, by wyczuć, jak miętowy aromat zmienia smak jabłka.",
+    descriptionSections: [
+      {
+        title: "Baza i profil smakowy",
+        paragraphs: [
+          "Pierwszą nutą jest słodycz liofilizowanego jabłka. Mięta zostawia po niej świeży, ziołowy posmak. Bazą kompozycji jest kremowany miód wielokwiatowy. Podczas kremowania powstają drobne kryształy glukozy, które nadają miodowi gładką, łatwą do rozsmarowania konsystencję.",
+        ],
+      },
+      {
+        title: "Liofilizowane jabłko",
+        paragraphs: [
+          "Podczas liofilizacji lód z zamrożonego jabłka przechodzi bezpośrednio w parę pod obniżonym ciśnieniem. Suszenie w ten sposób pomaga zachować smak, zapach i barwę owocu.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Kompozycję można rozsmarować na grzance lub wymieszać z jogurtem, któremu nada owocowo-ziołowy smak.",
+        ],
+      },
+    ],
     details: [
       { label: "Baza", value: "Kremowany miód wielokwiatowy" },
       { label: "Profil", value: "Jabłkowy ze świeżą nutą mięty" },
@@ -315,8 +566,26 @@ export const products: Product[] = [
     category: "flavored-honey",
     shortDescription:
       "Gładka kompozycja, w której kwaskowatość i wyraźny zapach liofilizowanej cytryny przełamują słodycz miodu.",
-    description:
-      "Cytryna nadaje tej kompozycji wyraźny zapach i przyjemnie kwaśny finisz. Jej smak równoważy łagodną słodycz kremowanego miodu wielokwiatowego, który odpowiada za gładką, łatwą do rozsmarowania konsystencję. Cytrynę dodajemy w postaci liofilizowanej. W tym sposobie suszenia lód z zamrożonego owocu przechodzi w parę pod obniżonym ciśnieniem, co sprzyja zachowaniu jego charakterystycznego aromatu i barwy. Kompozycja sprawdza się w herbacie i w domowych napojach, którym ma nadać cytrusową nutę. Do śniadania można podać ją z naleśnikami lub jogurtem, a w deserach wykorzystać do przełamania słodyczy kremu albo pieczonych owoców.",
+    descriptionSections: [
+      {
+        title: "Cytrusowy smak i kremowa baza",
+        paragraphs: [
+          "Liofilizowana cytryna przełamuje słodycz kremowanego miodu wielokwiatowego wyraźnym cytrusowym aromatem i lekko kwaśnym finiszem. Drobne kryształy glukozy powstające podczas kremowania sprawiają, że baza pozostaje gładka i dobrze się rozsmarowuje.",
+        ],
+      },
+      {
+        title: "Jak powstaje dodatek cytrynowy",
+        paragraphs: [
+          "Cytrynę dodajemy w postaci liofilizowanej. W trakcie tego suszenia lód z zamrożonego owocu przechodzi bezpośrednio w parę pod obniżonym ciśnieniem, co pomaga zachować charakterystyczny aromat i barwę.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Kompozycja nadaje herbacie wyraźną nutę cytrusową i dobrze komponuje się z naleśnikami.",
+        ],
+      },
+    ],
     details: [
       { label: "Baza", value: "Kremowany miód wielokwiatowy" },
       { label: "Profil", value: "Cytrusowy i lekko kwaskowaty" },
@@ -331,8 +600,26 @@ export const products: Product[] = [
     category: "flavored-honey",
     shortDescription:
       "Wyraźny zapach i delikatna kwaskowatość liofilizowanej maliny w słodkiej, kremowej kompozycji na bazie miodu.",
-    description:
-      "W tej kompozycji liofilizowana malina wnosi wyraźny owocowy zapach i delikatną kwaskowatość, która równoważy słodycz kremowanego miodu wielokwiatowego. Podczas liofilizacji wodę usuwa się z zamrożonych malin pod obniżonym ciśnieniem. Takie suszenie pomaga zachować smak, aromat i charakterystyczną barwę owoców. To osobny produkt względem naszego ziołomiodu malinowego. Tutaj smak pochodzi z malin dodanych do gotowej miodowej bazy. Kremową kompozycję łatwo rozsmarować na grzance albo naleśniku, a w jogurcie i owsiance wystarczy ją wymieszać, by nadać im owocowy smak. Pasuje też do herbaty i deserów z twarogiem.",
+    descriptionSections: [
+      {
+        title: "Malinowy smak i konsystencja",
+        paragraphs: [
+          "Liofilizowana malina wnosi wyraźny owocowy aromat i delikatną kwaskowatość do kremowanego miodu wielokwiatowego. Drobne kryształy glukozy w kremowanej bazie nadają kompozycji gładką konsystencję.",
+        ],
+      },
+      {
+        title: "Jak powstaje kompozycja",
+        paragraphs: [
+          "Maliny są suszone przez liofilizację. Pod obniżonym ciśnieniem lód z zamrożonego owocu przechodzi bezpośrednio w parę, co sprzyja zachowaniu smaku, aromatu i barwy. Tak przygotowane owoce trafiają do gotowej miodowej bazy. W ziołomiodzie malinowym składnik malinowy znajduje się już w pożytku przetwarzanym przez pszczoły.",
+        ],
+      },
+      {
+        title: "Zastosowanie",
+        paragraphs: [
+          "Owocową kompozycję można rozsmarować na grzance lub wymieszać z owsianką.",
+        ],
+      },
+    ],
     details: [
       { label: "Baza", value: "Kremowany miód wielokwiatowy" },
       { label: "Profil", value: "Malinowy i lekko kwaskowaty" },
@@ -342,3 +629,14 @@ export const products: Product[] = [
     imageAlt: placeholderAlt,
   },
 ];
+
+export const products: Product[] = productEntries.map((product) =>
+  product.descriptionSections
+    ? {
+        ...product,
+        description: product.descriptionSections
+          .flatMap(({ paragraphs }) => paragraphs)
+          .join(" "),
+      }
+    : product,
+);
