@@ -1,59 +1,43 @@
 ---
-import type { Product } from "../../../data/products";
-import HoneyCrystallizationNotice from "./HoneyCrystallizationNotice.astro";
+import type { ProductDescriptionSection } from "../../../data/products";
 
 interface Props {
-  product: Product;
+  section?: ProductDescriptionSection;
+  fallback?: string;
 }
 
-const { product } = Astro.props;
-const sections = product.descriptionSections;
+const { section, fallback } = Astro.props;
 ---
 
-<section
-  class="product-description"
-  aria-labelledby="product-description-title"
->
-  <h2 id="product-description-title">Opis produktu</h2>
-  {sections?.length ? (
-    sections.map(({ title, paragraphs }) => (
-      <section>
-        <h3>{title}</h3>
-        {paragraphs.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </section>
-    ))
-  ) : (
-    <p>{product.description}</p>
-  )}
-  {product.category === "honey" && (
-    <div class="product-description__notice">
-      <HoneyCrystallizationNotice />
-    </div>
-  )}
-</section>
+{section ? (
+  <section class="product-description">
+    <h2>{section.title}</h2>
+    {section.paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </section>
+) : (
+  <div class="product-description">
+    <p>{fallback}</p>
+  </div>
+)}
 
 <style>
   .product-description {
     display: grid;
-    gap: var(--space-3);
-    max-width: 72ch;
+    gap: var(--space-1);
     color: var(--color-text);
     line-height: 1.7;
   }
-  .product-description h2,
-  .product-description h3 {
+  .product-description h2 {
+    font-size: var(--text-card-title);
+    line-height: 1.15;
     text-wrap: wrap;
   }
-  .product-description section {
-    padding-top: var(--space-2);
-    border-top: var(--border);
+  .product-description p {
+    max-width: 68ch;
   }
-  .product-description section p {
-    margin-top: var(--space-1);
-  }
-  .product-description__notice {
+  .product-description p + p {
     margin-top: var(--space-1);
   }
 </style>
