@@ -39,6 +39,12 @@ const pylek = "/assets/pylek.png" as const;
 const pierzga_miod = "/assets/pierzga_miod.png" as const;
 const ziol_mailna = "/assets/ziol_mailna.png" as const;
 const ziol_pokrzywa = "/assets/ziol_pokrzywa.png" as const;
+const pierzga_koreczki = "/assets/pierzga_koreczki.png" as const;
+const propolis_krople = "/assets/propolis_krople.png" as const;
+const liofiliz_cytryna = "/assets/liofiliz_cytryna.png" as const;
+const liofiliz_malina = "/assets/liofiliz_malina.png" as const;
+const liofiliz_jablko = "/assets/liofiliz_jablko.png" as const;
+const gryka = "/assets/gryka.png" as const;
 const placeholderAlt = "Logo Pasieki 100% Natury";
 
 export const isProductLogo = (product: Pick<Product, "image">) =>
@@ -192,7 +198,7 @@ const productEntries: ProductEntry[] = [
       { label: "Profil", value: "Zdecydowany i korzenny" },
     ],
     tags: ["gryczany", "intensywny", "ciemny"],
-    image: placeholderImage,
+    image: gryka,
     imageAlt: placeholderAlt,
     packaging: { netQuantity: 1200, unit: "g", priceGrosze: 5000 },
   },
@@ -325,7 +331,7 @@ const productEntries: ProductEntry[] = [
       { label: "Charakter", value: "Produkt pszczeli" },
     ],
     tags: ["produkt pszczeli", "propolis", "krople"],
-    image: placeholderImage,
+    image: propolis_krople,
     imageAlt: placeholderAlt,
     packaging: { netQuantity: 30, unit: "ml", priceGrosze: 3500 },
   },
@@ -354,7 +360,7 @@ const productEntries: ProductEntry[] = [
       { label: "Charakter", value: "Żywiczny i lekko kwaskowaty" },
     ],
     tags: ["produkt pszczeli", "pierzga", "koreczki"],
-    image: placeholderImage,
+    image: pierzga_koreczki,
     imageAlt: placeholderAlt,
   },
   {
@@ -528,7 +534,7 @@ const productEntries: ProductEntry[] = [
   },
   {
     id: "kremowany-jablko-mieta",
-    name: "Kremowana kompozycja na bazie miodu wielokwiatowego z liofilizowanym jabłkiem i miętą",
+    name: "Miód kremowany z liofilizowanym jabłkiem i miętą",
     category: "flavored-honey",
     shortDescription:
       "Owocowa słodycz liofilizowanego jabłka i świeża nuta mięty na gładkiej bazie kremowanego miodu wielokwiatowego.",
@@ -557,12 +563,12 @@ const productEntries: ProductEntry[] = [
       { label: "Profil", value: "Jabłkowy ze świeżą nutą mięty" },
     ],
     tags: ["jabłko", "mięta", "kremowa konsystencja"],
-    image: placeholderImage,
+    image: liofiliz_jablko,
     imageAlt: placeholderAlt,
   },
   {
     id: "kremowany-cytryna",
-    name: "Kremowana kompozycja na bazie miodu wielokwiatowego z liofilizowaną cytryną",
+    name: "Miód kremowany z liofilizowaną cytryną",
     category: "flavored-honey",
     shortDescription:
       "Gładka kompozycja, w której kwaskowatość i wyraźny zapach liofilizowanej cytryny przełamują słodycz miodu.",
@@ -591,12 +597,12 @@ const productEntries: ProductEntry[] = [
       { label: "Profil", value: "Cytrusowy i lekko kwaskowaty" },
     ],
     tags: ["cytryna", "cytrusowy aromat", "kremowa konsystencja"],
-    image: placeholderImage,
+    image: liofiliz_cytryna,
     imageAlt: placeholderAlt,
   },
   {
     id: "kremowany-malina",
-    name: "Kremowana kompozycja na bazie miodu wielokwiatowego z liofilizowaną maliną",
+    name: "Miód kremowany z liofilizowaną maliną",
     category: "flavored-honey",
     shortDescription:
       "Wyraźny zapach i delikatna kwaskowatość liofilizowanej maliny w słodkiej, kremowej kompozycji na bazie miodu.",
@@ -625,7 +631,7 @@ const productEntries: ProductEntry[] = [
       { label: "Profil", value: "Malinowy i lekko kwaskowaty" },
     ],
     tags: ["malina", "owocowy aromat", "kremowa konsystencja"],
-    image: placeholderImage,
+    image: liofiliz_malina,
     imageAlt: placeholderAlt,
   },
 ];
