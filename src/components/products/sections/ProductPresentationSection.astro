@@ -40,9 +40,12 @@ const hasLogo = isProductLogo(product);
         sizes={
           hasLogo
             ? "176px"
-            : "(min-width: 1376px) 520px, (min-width: 56.25rem) 38vw, (min-width: 500px) 92vw, calc(100vw - 40px)"
+            : "(min-width: 1376px) 550px, (min-width: 1024px) 40vw, (min-width: 784px) 718px, (min-width: 500px) 92vw, calc(100vw - 40px)"
         }
-        widths={hasLogo ? [176, 352] : [320, 400, 560, 768, 1024]}
+        widths={hasLogo ? [176, 352] : [280, 360, 480, 560, 720, 840, 1024]}
+        style={
+          product.imagePosition && `object-position: ${product.imagePosition}`
+        }
         loading="eager"
         fetchpriority="high"
         alt={product.imageAlt}
@@ -67,6 +70,9 @@ const hasLogo = isProductLogo(product);
     display: grid;
     gap: var(--space-3);
     min-width: 0;
+  }
+  .product-presentation {
+    row-gap: var(--space-4);
   }
   .product-presentation__intro h1 {
     margin-top: var(--space-1);
@@ -113,15 +119,23 @@ const hasLogo = isProductLogo(product);
     :global(.product-packaging__price--on-request dd) {
     font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
   }
-  @media (min-width: 56.25rem) {
+  @media (width < 1024px) {
     .product-presentation {
-      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      row-gap: var(--space-3);
+    }
+    .product-presentation__offer :global(.button) {
+      width: 100%;
+    }
+  }
+  @media (width >= 1024px) {
+    .product-presentation {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       grid-template-areas:
         "purchase intro"
         "purchase body";
       grid-template-rows: auto 1fr;
       align-items: start;
-      column-gap: var(--space-grid);
+      column-gap: clamp(2rem, 4vw, 4rem);
     }
     .product-presentation__intro {
       grid-area: intro;

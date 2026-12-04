@@ -36,6 +36,12 @@ Serwer developerski można uruchomić w tle przez `npm run dev -- --background`,
 
 Skopiuj `.env.example` do odpowiedniego pliku środowiskowego i ustaw `SITE_URL` na pełny kanoniczny adres HTTPS bez ścieżki. Jeżeli zmienna nie jest ustawiona, używany jest `https://www.pasiekanatury.com`. Jawna zmienna środowiskowa ma pierwszeństwo przed wartością z pliku `.env`. Canonicale, Open Graph, Twitter, JSON-LD, sitemap i `robots.txt` korzystają z jednej wartości. Opcjonalne `GOOGLE_SITE_VERIFICATION` tworzy wyłącznie na stronie głównej tag wymagany przez weryfikację URL-prefix Google Search Console.
 
+## Tradycyjne zastosowanie miodów
+
+Sekcja na stronach sześciu klasycznych miodów jest wersją redakcyjną opartą na przekazie właściciela pasieki. Można ją ocenić na branchu `dev_1` po uruchomieniu `npm run dev -- --background`. Build statyczny pomija tę sekcję.
+
+Przed włączeniem sekcji w publicznym buildzie uzyskaj akceptację prawną ostatecznego brzmienia każdej karty. Sprawdź dozwolone oświadczenia zdrowotne i warunki ich stosowania oraz usuń sformułowania przypisujące żywności zapobieganie chorobom lub ich leczenie. [Rozporządzenie (WE) nr 1924/2006, art. 10](https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX%3A32006R1924), [rozporządzenie (UE) nr 1169/2011, art. 7](https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX%3A32011R1169).
+
 ## Kontrola po wdrożeniu
 
 1. Zweryfikuj kanoniczną domenę w Google Search Console i zgłoś `https://www.pasiekanatury.com/sitemap-index.xml`.

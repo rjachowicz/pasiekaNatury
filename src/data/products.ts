@@ -16,6 +16,7 @@ export interface ProductCompositionRow {
 
 export interface ProductContent {
   introduction: string[];
+  traditionalUse?: string[];
   allergyWarning?: string;
   containsHoney?: boolean;
   composition?: {
@@ -85,11 +86,15 @@ const productEntries: ProductEntry[] = [
         "Miód spadziowy iglasty to wyjątkowy miód powstający ze spadzi zbieranej przez pszczoły z drzew iglastych, takich jak jodły i świerki. Jego podstawowym surowcem jest słodka wydzielina owadów żywiących się sokiem roślinnym.",
         "Pozyskiwany jest przede wszystkim w okresie letnim, a występowanie spadzi zależy od warunków pogodowych. Wyróżnia się ciemną barwą, głębokim leśnym aromatem, umiarkowaną słodyczą i delikatnie żywicznym posmakiem.",
       ],
+      traditionalUse: [
+        "Polecany jako dodatek do ciepłych napojów w okresie przeziębienia, szczególnie gdy dokucza kaszel.",
+        "Miody spadziowe wyróżniają się charakterystycznym składem mineralnym oraz obecnością enzymów, aminokwasów i związków fenolowych.",
+      ],
       composition: {
         rows: [
           {
             label: "Witaminy",
-            value: "Witaminy B oraz C",
+            value: "Witaminy z grupy B i witamina C",
           },
           {
             label: "Minerały",
@@ -137,11 +142,15 @@ const productEntries: ProductEntry[] = [
         "Miód wielokwiatowy powstaje z nektaru różnych roślin kwitnących w zasięgu lotu pszczół. Pozyskiwany jest od wiosny do późnego lata, zależnie od dostępnych pożytków.",
         "Charakteryzuje się przyjemnym, zazwyczaj łagodnym smakiem i kwiatowym aromatem. Jego barwa, konsystencja oraz intensywność smaku mogą różnić się między zbiorami, dzięki czemu każda pora sezonu nadaje mu nieco inny charakter.",
       ],
+      traditionalUse: [
+        "Polecany jako dodatek do diety w okresie przeziębienia i kaszlu.",
+        "Zawarte w nim naturalne cukry dostarczają energii, również w okresach osłabienia organizmu.",
+      ],
       composition: {
         rows: [
           {
             label: "Witaminy",
-            value: "Witaminy B oraz C",
+            value: "Witaminy z grupy B i witamina C",
           },
           {
             label: "Minerały",
@@ -190,11 +199,15 @@ const productEntries: ProductEntry[] = [
         "Miód lipowy pozyskiwany jest z nektaru kwiatów lipy, która w Polsce kwitnie zazwyczaj w czerwcu i lipcu. To jedna z najbardziej aromatycznych odmian miodów nektarowych.",
         "Wyróżnia się intensywnym, kwiatowo-ziołowym zapachem i słodkim smakiem z delikatnie ostrą lub gorzkawą nutą. Podczas naturalnej krystalizacji może jaśnieć i nabierać drobnoziarnistej konsystencji.",
       ],
+      traditionalUse: [
+        "Polecany jako dodatek do ciepłych napojów podczas przeziębienia, szczególnie przy kaszlu i podrażnieniu gardła.",
+        "Doskonale sprawdza się również w wieczornych naparach, podczas odpoczynku i wyciszenia.",
+      ],
       composition: {
         rows: [
           {
             label: "Witaminy",
-            value: "Witaminy B oraz C",
+            value: "Witaminy z grupy B i witamina C",
           },
           {
             label: "Minerały",
@@ -242,11 +255,15 @@ const productEntries: ProductEntry[] = [
         "Miód gryczany pozyskiwany jest z nektaru kwiatów gryki, kwitnącej zazwyczaj latem, przede wszystkim w okresie od końca czerwca do sierpnia, zależnie od terminu siewu i pogody.",
         "Wyróżnia się ciemnobursztynową lub brunatną barwą, intensywnym zapachem oraz charakterystycznym, lekko ostrym smakiem. Jest doskonałym wyborem dla miłośników zdecydowanych i wyrazistych odmian miodu.",
       ],
+      traditionalUse: [
+        "Polecany jako urozmaicenie diety w okresach osłabienia i powrotu do sił. Naturalne cukry dostarczają energii.",
+        "W poradnikach apiterapeutycznych wymieniany również w kontekście diety przy dolegliwościach układu krążenia. Charakteryzuje się obecnością flawonoidów i kwasów fenolowych.",
+      ],
       composition: {
         rows: [
           {
             label: "Witaminy",
-            value: "Witaminy B oraz C",
+            value: "Witaminy z grupy B i witamina C",
           },
           {
             label: "Minerały",
@@ -293,11 +310,15 @@ const productEntries: ProductEntry[] = [
         "Miód nawłociowy powstaje z nektaru kwiatów nawłoci, która kwitnie przede wszystkim pod koniec lata i na początku jesieni. Jest jednym z późniejszych pożytków pszczelich, pojawiających się wtedy, gdy wiele innych roślin zakończyło już kwitnienie.",
         "Wyróżnia się przyjemnym, kwiatowo-ziołowym aromatem, delikatną kwaskowatością i stosunkowo szybką krystalizacją, podczas której uzyskuje jaśniejszą, często drobnoziarnistą konsystencję.",
       ],
+      traditionalUse: [
+        "W poradnikach apiterapeutycznych polecany jako dodatek do diety przy dolegliwościach układu moczowego.",
+        "Wyróżnia się obecnością naturalnych związków roślinnych, w tym flawonoidów i kwasów fenolowych.",
+      ],
       composition: {
         rows: [
           {
             label: "Witaminy",
-            value: "Witaminy B oraz C",
+            value: "Witaminy z grupy B i witamina C",
           },
           {
             label: "Minerały",
@@ -345,11 +366,15 @@ const productEntries: ProductEntry[] = [
         "Miód akacjowy powstaje z nektaru białych kwiatów robinii akacjowej, kwitnącej zazwyczaj na przełomie maja i czerwca.",
         "Charakteryzuje się jasną, słomkową barwą, łagodnym smakiem i subtelnym kwiatowym aromatem. Dzięki charakterystycznym proporcjom fruktozy i glukozy krystalizuje wolniej niż wiele innych odmian miodu.",
       ],
+      traditionalUse: [
+        "W poradnikach apiterapeutycznych polecany jako dodatek do diety przy dolegliwościach układu pokarmowego.",
+        "Dzięki delikatnemu smakowi i płynnej konsystencji sprawdza się również jako dodatek do napojów podczas przeziębienia i kaszlu.",
+      ],
       composition: {
         rows: [
           {
             label: "Witaminy",
-            value: "Witaminy B oraz C",
+            value: "Witaminy z grupy B i witamina C",
           },
           {
             label: "Minerały",
@@ -457,10 +482,6 @@ const productEntries: ProductEntry[] = [
           {
             label: "Objętość netto",
             value: "30 ml",
-          },
-          {
-            label: "Stężenie",
-            value: "Do potwierdzenia u producenta",
           },
           {
             label: "Rozpuszczalnik",
@@ -660,18 +681,6 @@ const productEntries: ProductEntry[] = [
             label: "Węglowodany",
             value: "Cukry obecne w produkcie",
           },
-          {
-            label: "Witaminy",
-            value: "Zawartość nieoznaczona",
-          },
-          {
-            label: "Minerały",
-            value: "Zawartość nieoznaczona",
-          },
-          {
-            label: "Szczegółowa receptura",
-            value: "Do potwierdzenia u producenta",
-          },
         ],
       },
       culinaryUse: [
@@ -709,18 +718,6 @@ const productEntries: ProductEntry[] = [
           {
             label: "Węglowodany",
             value: "Cukry obecne w produkcie",
-          },
-          {
-            label: "Witaminy",
-            value: "Zawartość nieoznaczona",
-          },
-          {
-            label: "Minerały",
-            value: "Zawartość nieoznaczona",
-          },
-          {
-            label: "Szczegółowa receptura",
-            value: "Do potwierdzenia u producenta",
           },
         ],
       },
@@ -791,15 +788,12 @@ const productEntries: ProductEntry[] = [
         rows: [
           {
             label: "Skład produktu",
-            value: "Kremowany miód wielokwiatowy, liofilizowane jabłko i mięta",
+            value:
+              "Kremowany miód wielokwiatowy (97%), liofilizowane jabłko i mięta (łącznie 3%)",
           },
           {
             label: "Węglowodany",
             value: "Przede wszystkim glukoza i fruktoza z miodowej bazy",
-          },
-          {
-            label: "Witaminy",
-            value: "Zależne od składu miodu i dodatków",
           },
           {
             label: "Minerały",
@@ -844,11 +838,6 @@ const productEntries: ProductEntry[] = [
           {
             label: "Węglowodany",
             value: "Głównie glukoza i fruktoza",
-          },
-          {
-            label: "Witaminy",
-            value:
-              "Naturalnie występujące w surowcach, bez oznaczonej zawartości",
           },
           {
             label: "Minerały",
@@ -897,11 +886,6 @@ const productEntries: ProductEntry[] = [
           {
             label: "Węglowodany",
             value: "Przede wszystkim glukoza i fruktoza",
-          },
-          {
-            label: "Witaminy",
-            value:
-              "Naturalnie występujące w surowcach, bez oznaczonej zawartości",
           },
           {
             label: "Minerały",

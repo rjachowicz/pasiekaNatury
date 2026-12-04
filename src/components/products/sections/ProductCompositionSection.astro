@@ -11,7 +11,7 @@ const { composition, isClassicHoney } = Astro.props;
 const {
   rows,
   title = "Witaminy, minerały i składniki naturalne",
-  headings = ["Grupa", "Typowe składniki"],
+  headings = ["Grupa", "Składniki"],
 } = composition;
 ---
 
@@ -61,19 +61,33 @@ const {
     font-weight: 600;
   }
   .product-composition__note {
-    max-width: 68ch;
-    font-size: var(--text-small);
+    color: var(--color-muted);
+    font-size: 0.875rem;
   }
   @media (max-width: 639px) {
     .product-composition th:first-child {
-      width: 44%;
-    }
-    .product-composition tbody th {
-      font-size: var(--text-small);
+      width: 38%;
     }
     .product-composition th,
     .product-composition td {
       padding-inline: var(--space-1);
+    }
+  }
+  @media (max-width: 400px) {
+    .product-composition th:first-child {
+      width: 8.5rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .product-composition th:first-child {
+      width: 46%;
+    }
+    .product-composition tbody th {
+      font-size: 0.9375rem;
+    }
+    .product-composition th,
+    .product-composition td {
+      padding-inline: 4px;
     }
   }
 </style>

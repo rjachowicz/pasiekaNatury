@@ -5,6 +5,7 @@ import ProductAvailabilityNotice from "./sections/ProductAvailabilityNotice.astr
 import ProductCompositionSection from "./sections/ProductCompositionSection.astro";
 import ProductDescriptionSection from "./sections/ProductDescriptionSection.astro";
 import ProductPresentationSection from "./sections/ProductPresentationSection.astro";
+import ProductTraditionalUseSection from "./sections/ProductTraditionalUseSection.astro";
 import RelatedProductsSection from "./sections/RelatedProductsSection.astro";
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 const { product } = Astro.props;
 const {
   introduction,
+  traditionalUse,
   allergyWarning,
   composition,
   culinaryUse,
@@ -43,24 +45,13 @@ const needsHoneyWarning =
         }
         paragraphs={introduction}
       />
-      {giftBasket && (
-        <ProductDescriptionSection
-          title="Możliwości personalizacji"
-          items={giftBasket.personalization}
-        />
+      {import.meta.env.DEV && traditionalUse && traditionalUse.length > 0 && (
+        <ProductTraditionalUseSection items={traditionalUse} />
       )}
-    </ProductPresentationSection>
-    <div class="product-detail__content">
       {composition && composition.rows.length > 0 && (
         <ProductCompositionSection
           composition={composition}
           isClassicHoney={isClassicHoney}
-        />
-      )}
-      {culinaryUse && culinaryUse.length > 0 && (
-        <ProductDescriptionSection
-          title="Zastosowanie w kuchni"
-          items={culinaryUse}
         />
       )}
       {usage && (
@@ -68,6 +59,10 @@ const needsHoneyWarning =
       )}
       {giftBasket && (
         <>
+          <ProductDescriptionSection
+            title="Możliwości personalizacji"
+            items={giftBasket.personalization}
+          />
           <ProductDescriptionSection
             title="Na jakie okazje?"
             items={giftBasket.occasions}
@@ -78,8 +73,13 @@ const needsHoneyWarning =
           />
         </>
       )}
-    </div>
-    <div class="product-detail__notices">
+    </ProductPresentationSection>
+    <div
+      class:list={[
+        "product-detail__notices",
+        { "product-detail__notices--honey": isClassicHoney },
+      ]}
+    >
       {isClassicHoney && <HoneyCrystallizationNotice />}
       <ProductAvailabilityNotice />
     </div>
@@ -108,15 +108,29 @@ const needsHoneyWarning =
     gap: var(--space-2);
     margin-top: var(--space-4);
   }
-  .product-detail__content {
+  .product-detail__warnings {
     display: grid;
-    gap: var(--space-4);
-    padding-top: var(--space-3);
-    margin-top: var(--space-4);
-    border-top: var(--border);
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
   }
   .product-detail__notices > :global(aside) {
     box-shadow: none;
+  }
+  @media (width >= 1024px) {
+    .product-detail__notices--honey {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .product-detail__warnings {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (width < 1024px) {
+    .product-detail > .container {
+      max-width: var(--container-text);
+    }
   }
   @media (640px <= width < 900px) {
     .product-detail {
