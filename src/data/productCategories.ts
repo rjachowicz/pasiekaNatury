@@ -1,5 +1,5 @@
 export type ProductCategory =
-  "honey" | "bee-product" | "herbal-honey" | "other";
+  "honey" | "flavored-honey" | "bee-product" | "herbal-honey" | "other";
 
 export interface ProductCategoryDefinition {
   id: ProductCategory;
@@ -12,6 +12,11 @@ export const productCategories = [
     id: "honey",
     label: "Miody",
     slug: "miody",
+  },
+  {
+    id: "flavored-honey",
+    label: "Kompozycje na bazie miodu kremowanego",
+    slug: "miody-kremowane-z-dodatkami",
   },
   {
     id: "bee-product",

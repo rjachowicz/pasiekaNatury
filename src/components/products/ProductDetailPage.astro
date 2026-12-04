@@ -1,5 +1,6 @@
 ---
 import type { Product } from "../../data/products";
+import HoneyCrystallizationNotice from "./sections/HoneyCrystallizationNotice.astro";
 import ProductAvailabilityNotice from "./sections/ProductAvailabilityNotice.astro";
 import ProductDescriptionSection from "./sections/ProductDescriptionSection.astro";
 import ProductPresentationSection from "./sections/ProductPresentationSection.astro";
@@ -10,22 +11,72 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const [primaryDescription, ...additionalDescriptions] =
+  product.descriptionSections ?? [];
 ---
 
-<section class="product-detail section">
+<section class="product-detail section--sm" aria-labelledby="product-title">
   <div class="container">
-    <ProductPresentationSection product={product} />
-    <div class="product-detail__notice">
+    <nav class="breadcrumb" aria-label="Okruszki">
+      <a href="/">Strona główna</a>
+      <span aria-hidden="true">/</span>
+      <a href="/produkty">Produkty</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{product.name}</span>
+    </nav>
+    <ProductPresentationSection product={product}>
+      <ProductDescriptionSection
+        section={primaryDescription}
+        fallback={product.description}
+      />
+      {additionalDescriptions.length > 0 && (
+        <Fragment slot="additional-description">
+          {additionalDescriptions.map((section) => (
+            <ProductDescriptionSection section={section} />
+          ))}
+        </Fragment>
+      )}
+    </ProductPresentationSection>
+    <div class="product-detail__notices">
+      {product.category === "honey" && <HoneyCrystallizationNotice />}
       <ProductAvailabilityNotice />
     </div>
-    <ProductDescriptionSection product={product} />
   </div>
 </section>
 
 <RelatedProductsSection product={product} />
 
 <style>
-  .product-detail__notice {
-    margin-top: var(--space-4);
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space-1);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--color-muted);
+    font-size: var(--text-eyebrow);
+  }
+  .breadcrumb a:hover {
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-underline-offset: 4px;
+  }
+  .product-detail__notices {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .product-detail__notices > :global(aside) {
+    box-shadow: none;
+  }
+  @media (min-width: 64rem) {
+    .product-detail__notices {
+      grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    }
+  }
+  @media (640px <= width < 900px) {
+    .product-detail {
+      padding-top: calc(var(--space-section-sm) + var(--space-2));
+    }
   }
 </style>

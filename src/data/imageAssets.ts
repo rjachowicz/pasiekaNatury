@@ -19,6 +19,12 @@ import lipa from "../assets/images/products/lipa.png";
 import nawloc from "../assets/images/products/nawloc.png";
 import pylek from "../assets/images/products/pylek.png";
 import pierzga_miod from "../assets/images/products/pierzga_miod.png";
+import pierzga_koreczki from "../assets/images/products/pierzga_koreczki.png";
+import propolis_krople from "../assets/images/products/propolis_krople.png";
+import liofiliz_cytryna from "../assets/images/products/liofiliz_cytryna.png";
+import liofiliz_jablko from "../assets/images/products/liofiliz_jablko.png";
+import liofiliz_malina from "../assets/images/products/liofiliz_malina.png";
+import gryka from "../assets/images/products/gryka.png";
 import ziol_mailna from "../assets/images/products/ziol_mailna.png";
 import ziol_pokrzywa from "../assets/images/products/ziol_pokrzywa.png";
 import winter_apiary from "../assets/images/winter_apiary.png";
@@ -48,6 +54,12 @@ export const imageAssets = {
   "/assets/nawloc.png": nawloc,
   "/assets/pylek.png": pylek,
   "/assets/pierzga_miod.png": pierzga_miod,
+  "/assets/pierzga_koreczki.png": pierzga_koreczki,
+  "/assets/propolis_krople.png": propolis_krople,
+  "/assets/liofiliz_cytryna.png": liofiliz_cytryna,
+  "/assets/liofiliz_jablko.png": liofiliz_jablko,
+  "/assets/liofiliz_malina.png": liofiliz_malina,
+  "/assets/gryka.png": gryka,
   "/assets/ziol_pokrzywa.png": ziol_pokrzywa,
   "/assets/ziol_mailna.png": ziol_mailna,
   "/assets/winter_apiary.png": winter_apiary,
