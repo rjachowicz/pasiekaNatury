@@ -5,9 +5,10 @@ import { formatPolishCurrency } from "../../utils/formatCurrency";
 interface Props {
   product: Pick<Product, "packaging" | "priceOnRequest">;
   compact?: boolean;
+  variant?: "default" | "detail";
 }
 
-const { product, compact = false } = Astro.props;
+const { product, compact = false, variant = "default" } = Astro.props;
 const { priceGrosze, netQuantity, unit } = product.packaging ?? {};
 const priceOnRequest = product.priceOnRequest === true;
 const hasQuantity = netQuantity !== undefined && unit !== undefined;
@@ -18,7 +19,10 @@ const quantityLabel = unit === "ml" ? "Objętość netto" : "Masa netto";
   <dl
     class:list={[
       "product-packaging",
-      { "product-packaging--compact": compact },
+      {
+        "product-packaging--compact": compact && variant === "default",
+        "product-packaging--detail": variant === "detail",
+      },
     ]}
   >
     {priceGrosze !== undefined && (
@@ -100,5 +104,32 @@ const quantityLabel = unit === "ml" ? "Objętość netto" : "Masa netto";
   }
   .product-packaging--compact .product-packaging__quantity {
     font-size: var(--text-eyebrow);
+  }
+  .product-packaging--detail {
+    flex-wrap: nowrap;
+    gap: 5px var(--space-2);
+    min-width: 0;
+  }
+  .product-packaging--detail .product-packaging__price--on-request {
+    flex: initial;
+  }
+  .product-packaging--detail .product-packaging__price--on-request dd {
+    font-size: 1.875rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .product-packaging--detail .product-packaging__quantity {
+    margin-inline-start: auto;
+    font-size: 0.9375rem;
+  }
+  @media (width >= 1024px) {
+    .product-packaging--detail {
+      flex-direction: column;
+      align-items: flex-start;
+      width: auto;
+    }
+    .product-packaging--detail .product-packaging__quantity {
+      margin-inline-start: 0;
+    }
   }
 </style>

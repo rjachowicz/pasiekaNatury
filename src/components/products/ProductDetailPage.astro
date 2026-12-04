@@ -16,7 +16,6 @@ const { product } = Astro.props;
 const {
   introduction,
   traditionalUse,
-  allergyWarning,
   composition,
   usage,
   giftBasket,
@@ -73,14 +72,6 @@ const applicationParagraphs = usage ? [usage] : undefined;
         { "product-detail__notices--honey": isClassicHoney },
       ]}
     >
-      {allergyWarning && (
-        <aside
-          class="product-detail__warnings"
-          aria-label="Ostrzeżenie o reakcji alergicznej"
-        >
-          <p>{allergyWarning}</p>
-        </aside>
-      )}
       {isClassicHoney && <HoneyCrystallizationNotice />}
       <ProductAvailabilityNotice />
     </div>

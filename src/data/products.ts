@@ -22,7 +22,6 @@ export interface ProductTraditionalUseItem {
 export interface ProductContent {
   introduction: string[];
   traditionalUse?: ProductTraditionalUseItem[];
-  allergyWarning?: string;
   composition?: {
     rows: ProductCompositionRow[];
     title?: string;
@@ -808,8 +807,6 @@ const productEntries: ProductEntry[] = [
             "zawiera białka, aminokwasy, witaminy, minerały oraz kwasy tłuszczowe.",
         },
       ],
-      allergyWarning:
-        "Pyłek pszczeli może wywoływać reakcje alergiczne, również ciężkie, szczególnie u osób uczulonych na pyłki roślin.",
       composition: {
         rows: [
           {
