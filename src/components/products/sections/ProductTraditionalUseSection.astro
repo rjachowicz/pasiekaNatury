@@ -1,0 +1,17 @@
+---
+import type { ProductTraditionalUseItem } from "../../../data/products";
+import ProductDescriptionSection from "./ProductDescriptionSection.astro";
+
+interface Props {
+  items?: ProductTraditionalUseItem[];
+  paragraphs?: string[];
+}
+
+const { items, paragraphs } = Astro.props;
+---
+
+<ProductDescriptionSection
+  title="Zastosowanie"
+  items={items}
+  paragraphs={paragraphs}
+/>

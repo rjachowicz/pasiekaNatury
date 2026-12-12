@@ -2,8 +2,10 @@
 import type { Product } from "../../data/products";
 import HoneyCrystallizationNotice from "./sections/HoneyCrystallizationNotice.astro";
 import ProductAvailabilityNotice from "./sections/ProductAvailabilityNotice.astro";
+import ProductCompositionSection from "./sections/ProductCompositionSection.astro";
 import ProductDescriptionSection from "./sections/ProductDescriptionSection.astro";
 import ProductPresentationSection from "./sections/ProductPresentationSection.astro";
+import ProductTraditionalUseSection from "./sections/ProductTraditionalUseSection.astro";
 import RelatedProductsSection from "./sections/RelatedProductsSection.astro";
 
 interface Props {
@@ -11,8 +13,10 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const [primaryDescription, ...additionalDescriptions] =
-  product.descriptionSections ?? [];
+const { introduction, traditionalUse, composition, usage, giftBasket } =
+  product.content;
+const isClassicHoney = product.category === "honey";
+const applicationParagraphs = usage ? [usage] : undefined;
 ---
 
 <section class="product-detail section--sm" aria-labelledby="product-title">
@@ -26,19 +30,44 @@ const [primaryDescription, ...additionalDescriptions] =
     </nav>
     <ProductPresentationSection product={product}>
       <ProductDescriptionSection
-        section={primaryDescription}
-        fallback={product.description}
+        title={
+          isClassicHoney ? "Charakterystyka miodu" : "Charakterystyka produktu"
+        }
+        paragraphs={introduction}
       />
-      {additionalDescriptions.length > 0 && (
-        <Fragment slot="additional-description">
-          {additionalDescriptions.map((section) => (
-            <ProductDescriptionSection section={section} />
-          ))}
-        </Fragment>
+      {((traditionalUse?.length ?? 0) > 0 || applicationParagraphs) && (
+        <ProductTraditionalUseSection
+          items={traditionalUse}
+          paragraphs={applicationParagraphs}
+        />
+      )}
+      {composition && composition.rows.length > 0 && (
+        <ProductCompositionSection composition={composition} />
+      )}
+      {giftBasket && (
+        <>
+          <ProductDescriptionSection
+            title="Możliwości personalizacji"
+            items={giftBasket.personalization}
+          />
+          <ProductDescriptionSection
+            title="Na jakie okazje?"
+            items={giftBasket.occasions}
+          />
+          <ProductDescriptionSection
+            title="Zamówienie zestawu"
+            paragraphs={[giftBasket.ordering]}
+          />
+        </>
       )}
     </ProductPresentationSection>
-    <div class="product-detail__notices">
-      {product.category === "honey" && <HoneyCrystallizationNotice />}
+    <div
+      class:list={[
+        "product-detail__notices",
+        { "product-detail__notices--honey": isClassicHoney },
+      ]}
+    >
+      {isClassicHoney && <HoneyCrystallizationNotice />}
       <ProductAvailabilityNotice />
     </div>
   </div>
@@ -64,14 +93,19 @@ const [primaryDescription, ...additionalDescriptions] =
   .product-detail__notices {
     display: grid;
     gap: var(--space-2);
-    margin-top: clamp(2rem, 4vw, 3.5rem);
+    margin-top: var(--space-4);
   }
   .product-detail__notices > :global(aside) {
     box-shadow: none;
   }
-  @media (min-width: 64rem) {
-    .product-detail__notices {
-      grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+  @media (width >= 1024px) {
+    .product-detail__notices--honey {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (width < 1024px) {
+    .product-detail > .container {
+      max-width: var(--container-text);
     }
   }
   @media (640px <= width < 900px) {
